@@ -28,8 +28,8 @@ Bearer token to another origin.
 
 ## Calling operations
 
-Every canonical operation is exposed under one domain service using its stable
-OpenAPI `operationId`:
+All 94 canonical operations are exposed under domain services using stable
+OpenAPI `operationId` values:
 
 ```ts
 await sdk.posts.createPostDraft({
@@ -78,6 +78,71 @@ bounded `Retry-After`, and use exponential backoff with jitter.
 Save `result.etag` and pass it back as `ifMatch` for versioned updates. A `412`
 becomes `PreconditionFailedError`; re-read the resource before deciding whether
 to retry.
+
+## Tracking links and click analytics
+
+`trackingLinks` provides the complete immutable lifecycle. Creation requires a
+stable idempotency key. `disable` and `archive` require the latest strong ETag;
+use the `etag` returned by create/get. Disabling stops redirects, while
+archiving removes a link from collection pages without changing its redirect.
+There is intentionally no destination update method: create a new link for a
+different destination.
+
+```ts
+const created = await sdk.trackingLinks.create(
+  { destination_url: "https://example.com/article?campaign=launch#details" },
+  { idempotencyKey: createIdempotencyKey() },
+);
+
+const link = created.data.data;
+await sdk.trackingLinks.archive(link.id, { ifMatch: created.etag! });
+
+for await (const active of sdk.trackingLinks.iterate({ limit: 50 })) {
+  console.log(active.short_url);
+}
+```
+
+`trackingAnalytics` has six typed endpoints: `summary`, `timeseries`, `links`,
+`posts`, `sources`, and `geo`. Every call requires an inclusive UTC date range
+of at most 366 days and accepts optional `link_id`, `post_id`, and exact network
+filters. The three list endpoints have typed cursor iterators
+(`iterateLinks`, `iteratePosts`, and `iterateSources`) that preserve the full
+filter and follow only the opaque cursor returned by the server.
+
+```ts
+const filter = {
+  from: "2026-08-01",
+  to: "2026-08-13",
+  network: "telegram",
+} as const;
+
+const summary = await sdk.trackingAnalytics.summary(filter);
+const geo = await sdk.trackingAnalytics.geo(filter);
+console.log(summary.data.data.unique_visitors, geo.data.data.countries);
+```
+
+Geo cities are a local GeoJSON `FeatureCollection` with coarse `[longitude,
+latitude]` points. The API exposes privacy-safe aggregates only—never raw IP,
+User-Agent, fingerprints, ciphertext, full referer paths, or external tile
+URLs.
+
+Post shortening and source attribution are opt-in. `TrackingSettings` always
+contains both booleans; `DEFAULT_TRACKING_SETTINGS` is the frozen canonical
+`{ shorten_links: false, add_source: false }` value.
+
+```ts
+await sdk.posts.createPostDraft({
+  idempotencyKey: createIdempotencyKey(),
+  body: {
+    title: "Launch",
+    content: "Read https://example.com/article",
+    account_ids: [42],
+    options: {
+      tracking: { shorten_links: true, add_source: true },
+    },
+  },
+});
+```
 
 ## Pagination
 

@@ -13,6 +13,16 @@ export interface OperationDefinition {
 }
 
 export const OPERATIONS = {
+  "archiveTrackingLink": {
+    method: "post",
+    path: "/tracking-links/{id}/archive",
+    tag: "Tracking links",
+    authenticated: true,
+    scopes: ["tracking:write"],
+    requestContentTypes: [],
+    responseStatuses: ["200","400","401","403","404","409","412","413","415","422","428","500","503"],
+    capabilities: ["authenticated","etag_response","optimistic_concurrency","service_unavailable"],
+  },
   "cancelAccountConnection": {
     method: "delete",
     path: "/connection-sessions/{id}",
@@ -61,7 +71,7 @@ export const OPERATIONS = {
     scopes: ["profile:write"],
     requestContentTypes: ["application/json"],
     responseStatuses: ["201","400","401","403","409","413","415","422","500"],
-    capabilities: ["authenticated"],
+    capabilities: ["authenticated","etag_response"],
   },
   "createGroup": {
     method: "post",
@@ -71,7 +81,7 @@ export const OPERATIONS = {
     scopes: ["groups:write"],
     requestContentTypes: ["application/json"],
     responseStatuses: ["201","400","401","403","413","415","422","500"],
-    capabilities: ["authenticated"],
+    capabilities: ["authenticated","etag_response"],
   },
   "createPersonalToken": {
     method: "post",
@@ -91,7 +101,17 @@ export const OPERATIONS = {
     scopes: ["posts:write"],
     requestContentTypes: ["application/json"],
     responseStatuses: ["201","400","401","403","409","413","415","422","500"],
-    capabilities: ["authenticated","idempotency_key"],
+    capabilities: ["authenticated","etag_response","idempotency_key"],
+  },
+  "createTrackingLink": {
+    method: "post",
+    path: "/tracking-links",
+    tag: "Tracking links",
+    authenticated: true,
+    scopes: ["tracking:write"],
+    requestContentTypes: ["application/json"],
+    responseStatuses: ["201","400","401","403","409","413","415","422","500","503"],
+    capabilities: ["authenticated","etag_response","idempotency_key","service_unavailable"],
   },
   "createWebhook": {
     method: "post",
@@ -101,7 +121,7 @@ export const OPERATIONS = {
     scopes: ["webhooks:write"],
     requestContentTypes: ["application/json"],
     responseStatuses: ["201","400","401","403","409","413","415","422","500"],
-    capabilities: ["authenticated","idempotency_key"],
+    capabilities: ["authenticated","etag_response","idempotency_key"],
   },
   "deleteContentTemplate": {
     method: "delete",
@@ -173,6 +193,16 @@ export const OPERATIONS = {
     responseStatuses: ["204","401","403","404","412","428","500"],
     capabilities: ["authenticated","optimistic_concurrency"],
   },
+  "disableTrackingLink": {
+    method: "post",
+    path: "/tracking-links/{id}/disable",
+    tag: "Tracking links",
+    authenticated: true,
+    scopes: ["tracking:write"],
+    requestContentTypes: [],
+    responseStatuses: ["200","400","401","403","404","409","412","413","415","422","428","500","503"],
+    capabilities: ["authenticated","etag_response","optimistic_concurrency","service_unavailable"],
+  },
   "disconnectAccount": {
     method: "delete",
     path: "/accounts/{id}",
@@ -191,7 +221,7 @@ export const OPERATIONS = {
     scopes: [],
     requestContentTypes: ["application/json"],
     responseStatuses: ["202","400","413","415","422","429","500","503"],
-    capabilities: ["async_job"],
+    capabilities: ["async_job","service_unavailable"],
   },
   "getAccount": {
     method: "get",
@@ -261,7 +291,7 @@ export const OPERATIONS = {
     scopes: ["profile:read"],
     requestContentTypes: [],
     responseStatuses: ["200","401","403","404","500"],
-    capabilities: ["authenticated"],
+    capabilities: ["authenticated","etag_response"],
   },
   "getGroup": {
     method: "get",
@@ -271,7 +301,7 @@ export const OPERATIONS = {
     scopes: ["groups:read"],
     requestContentTypes: [],
     responseStatuses: ["200","401","403","404","500"],
-    capabilities: ["authenticated"],
+    capabilities: ["authenticated","etag_response"],
   },
   "getMe": {
     method: "get",
@@ -341,7 +371,7 @@ export const OPERATIONS = {
     scopes: ["posts:read"],
     requestContentTypes: [],
     responseStatuses: ["200","401","403","404","500"],
-    capabilities: ["authenticated"],
+    capabilities: ["authenticated","etag_response"],
   },
   "getPublicationJob": {
     method: "get",
@@ -383,6 +413,46 @@ export const OPERATIONS = {
     responseStatuses: ["200","404","422","500"],
     capabilities: ["binary_response"],
   },
+  "getTrackingAnalyticsGeo": {
+    method: "get",
+    path: "/tracking-analytics/geo",
+    tag: "Tracking analytics",
+    authenticated: true,
+    scopes: ["tracking:read"],
+    requestContentTypes: [],
+    responseStatuses: ["200","401","403","422","500","503"],
+    capabilities: ["authenticated","service_unavailable"],
+  },
+  "getTrackingAnalyticsSummary": {
+    method: "get",
+    path: "/tracking-analytics/summary",
+    tag: "Tracking analytics",
+    authenticated: true,
+    scopes: ["tracking:read"],
+    requestContentTypes: [],
+    responseStatuses: ["200","401","403","422","500","503"],
+    capabilities: ["authenticated","service_unavailable"],
+  },
+  "getTrackingAnalyticsTimeseries": {
+    method: "get",
+    path: "/tracking-analytics/timeseries",
+    tag: "Tracking analytics",
+    authenticated: true,
+    scopes: ["tracking:read"],
+    requestContentTypes: [],
+    responseStatuses: ["200","401","403","422","500","503"],
+    capabilities: ["authenticated","service_unavailable"],
+  },
+  "getTrackingLink": {
+    method: "get",
+    path: "/tracking-links/{id}",
+    tag: "Tracking links",
+    authenticated: true,
+    scopes: ["tracking:read"],
+    requestContentTypes: [],
+    responseStatuses: ["200","401","403","404","500","503"],
+    capabilities: ["authenticated","etag_response","service_unavailable"],
+  },
   "getWebhook": {
     method: "get",
     path: "/webhooks/{webhook_id}",
@@ -391,7 +461,7 @@ export const OPERATIONS = {
     scopes: ["webhooks:read"],
     requestContentTypes: [],
     responseStatuses: ["200","401","403","404","500"],
-    capabilities: ["authenticated"],
+    capabilities: ["authenticated","etag_response"],
   },
   "getWebhookDelivery": {
     method: "get",
@@ -523,6 +593,46 @@ export const OPERATIONS = {
     responseStatuses: ["200","401","403","500"],
     capabilities: ["authenticated"],
   },
+  "listTrackingAnalyticsLinks": {
+    method: "get",
+    path: "/tracking-analytics/links",
+    tag: "Tracking analytics",
+    authenticated: true,
+    scopes: ["tracking:read"],
+    requestContentTypes: [],
+    responseStatuses: ["200","400","401","403","422","500","503"],
+    capabilities: ["authenticated","cursor_pagination","service_unavailable"],
+  },
+  "listTrackingAnalyticsPosts": {
+    method: "get",
+    path: "/tracking-analytics/posts",
+    tag: "Tracking analytics",
+    authenticated: true,
+    scopes: ["tracking:read"],
+    requestContentTypes: [],
+    responseStatuses: ["200","400","401","403","422","500","503"],
+    capabilities: ["authenticated","cursor_pagination","service_unavailable"],
+  },
+  "listTrackingAnalyticsSources": {
+    method: "get",
+    path: "/tracking-analytics/sources",
+    tag: "Tracking analytics",
+    authenticated: true,
+    scopes: ["tracking:read"],
+    requestContentTypes: [],
+    responseStatuses: ["200","400","401","403","422","500","503"],
+    capabilities: ["authenticated","cursor_pagination","service_unavailable"],
+  },
+  "listTrackingLinks": {
+    method: "get",
+    path: "/tracking-links",
+    tag: "Tracking links",
+    authenticated: true,
+    scopes: ["tracking:read"],
+    requestContentTypes: [],
+    responseStatuses: ["200","400","401","403","422","500","503"],
+    capabilities: ["authenticated","cursor_pagination","service_unavailable"],
+  },
   "listWebhookDeliveries": {
     method: "get",
     path: "/webhooks/{webhook_id}/deliveries",
@@ -551,7 +661,7 @@ export const OPERATIONS = {
     scopes: [],
     requestContentTypes: ["application/json"],
     responseStatuses: ["200","400","401","413","415","422","429","500","503"],
-    capabilities: [],
+    capabilities: ["service_unavailable"],
   },
   "logout": {
     method: "post",
@@ -601,7 +711,7 @@ export const OPERATIONS = {
     scopes: [],
     requestContentTypes: ["application/json"],
     responseStatuses: ["200","400","401","413","415","422","429","500","503"],
-    capabilities: [],
+    capabilities: ["service_unavailable"],
   },
   "register": {
     method: "post",
@@ -611,7 +721,7 @@ export const OPERATIONS = {
     scopes: [],
     requestContentTypes: ["application/json"],
     responseStatuses: ["202","400","413","415","422","429","500","503"],
-    capabilities: ["async_job"],
+    capabilities: ["async_job","service_unavailable"],
   },
   "replaceGroupAccounts": {
     method: "put",
@@ -621,7 +731,7 @@ export const OPERATIONS = {
     scopes: ["groups:write"],
     requestContentTypes: ["application/json"],
     responseStatuses: ["200","400","401","403","404","412","413","415","422","428","500"],
-    capabilities: ["authenticated","optimistic_concurrency"],
+    capabilities: ["authenticated","etag_response","optimistic_concurrency"],
   },
   "replaceSignatures": {
     method: "put",
@@ -641,7 +751,7 @@ export const OPERATIONS = {
     scopes: [],
     requestContentTypes: ["application/json"],
     responseStatuses: ["202","400","413","415","422","429","500","503"],
-    capabilities: ["async_job"],
+    capabilities: ["async_job","service_unavailable"],
   },
   "resetPassword": {
     method: "post",
@@ -651,7 +761,7 @@ export const OPERATIONS = {
     scopes: [],
     requestContentTypes: ["application/json"],
     responseStatuses: ["204","400","413","415","422","429","500","503"],
-    capabilities: [],
+    capabilities: ["service_unavailable"],
   },
   "retryPostTargets": {
     method: "post",
@@ -711,7 +821,7 @@ export const OPERATIONS = {
     scopes: ["webhooks:write"],
     requestContentTypes: ["application/json"],
     responseStatuses: ["200","400","401","403","404","409","413","415","422","500"],
-    capabilities: ["authenticated","idempotency_key"],
+    capabilities: ["authenticated","etag_response","idempotency_key"],
   },
   "schedulePost": {
     method: "post",
@@ -721,7 +831,7 @@ export const OPERATIONS = {
     scopes: ["posts:publish"],
     requestContentTypes: ["application/json"],
     responseStatuses: ["200","400","401","403","404","409","412","413","415","422","428","500"],
-    capabilities: ["authenticated","optimistic_concurrency"],
+    capabilities: ["authenticated","etag_response","optimistic_concurrency"],
   },
   "startAccountConnection": {
     method: "post",
@@ -751,7 +861,7 @@ export const OPERATIONS = {
     scopes: ["posts:publish"],
     requestContentTypes: [],
     responseStatuses: ["200","401","403","404","409","412","428","500"],
-    capabilities: ["authenticated","optimistic_concurrency"],
+    capabilities: ["authenticated","etag_response","optimistic_concurrency"],
   },
   "updateContentTemplate": {
     method: "patch",
@@ -761,7 +871,7 @@ export const OPERATIONS = {
     scopes: ["profile:write"],
     requestContentTypes: ["application/json"],
     responseStatuses: ["200","400","401","403","404","412","413","415","422","428","500"],
-    capabilities: ["authenticated","optimistic_concurrency"],
+    capabilities: ["authenticated","etag_response","optimistic_concurrency"],
   },
   "updateGroup": {
     method: "patch",
@@ -771,7 +881,7 @@ export const OPERATIONS = {
     scopes: ["groups:write"],
     requestContentTypes: ["application/json"],
     responseStatuses: ["200","400","401","403","404","412","413","415","422","428","500"],
-    capabilities: ["authenticated","optimistic_concurrency"],
+    capabilities: ["authenticated","etag_response","optimistic_concurrency"],
   },
   "updateMe": {
     method: "patch",
@@ -801,7 +911,7 @@ export const OPERATIONS = {
     scopes: ["posts:write"],
     requestContentTypes: ["application/json"],
     responseStatuses: ["200","400","401","403","404","409","412","413","415","422","428","500"],
-    capabilities: ["authenticated","optimistic_concurrency"],
+    capabilities: ["authenticated","etag_response","optimistic_concurrency"],
   },
   "updateWebhook": {
     method: "patch",
@@ -811,7 +921,7 @@ export const OPERATIONS = {
     scopes: ["webhooks:write"],
     requestContentTypes: ["application/json"],
     responseStatuses: ["200","400","401","403","404","409","412","413","415","422","428","500"],
-    capabilities: ["authenticated","optimistic_concurrency"],
+    capabilities: ["authenticated","etag_response","optimistic_concurrency"],
   },
   "uploadMedia": {
     method: "post",
@@ -821,7 +931,7 @@ export const OPERATIONS = {
     scopes: ["media:write"],
     requestContentTypes: ["multipart/form-data"],
     responseStatuses: ["201","401","403","409","413","415","422","429","500","503"],
-    capabilities: ["authenticated","multipart_upload"],
+    capabilities: ["authenticated","multipart_upload","service_unavailable"],
   },
   "verifyAccount": {
     method: "post",
@@ -841,7 +951,7 @@ export const OPERATIONS = {
     scopes: [],
     requestContentTypes: ["application/json"],
     responseStatuses: ["204","400","413","415","422","429","500","503"],
-    capabilities: [],
+    capabilities: ["service_unavailable"],
   },
 } as const satisfies Readonly<Record<string, OperationDefinition>>;
 

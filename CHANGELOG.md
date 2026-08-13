@@ -3,6 +3,24 @@
 All notable changes follow [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 and Semantic Versioning.
 
+## [Unreleased]
+
+### Added
+
+- Typed `trackingLinks` create/list/get/disable/archive service with required
+  idempotency and strong ETag options, plus cursor iteration and no destination
+  update surface.
+- Typed `trackingAnalytics` summary/timeseries/links/posts/sources/geo service,
+  strict date/network filters, cursor iterators, and local GeoJSON models.
+- Canonical post `TrackingSettings` shape and frozen false/false defaults.
+
+### Changed
+
+- Synchronized the generated catalog to API contract 1.1.0: 94 operations at
+  SHA-256 `08e7b140c93a1ef16aa54de509799388e8b01da36b93e47e9733a36e57e40f8a`.
+- Operation capabilities remain generic strings so new protocol-derived flags
+  do not require a hand-maintained SDK enum.
+
 ## [0.1.1] - 2026-07-20
 
 ### Fixed

@@ -1,5 +1,31 @@
 import { VediSMMClient, type VediSMMClientOptions } from "./client.js";
-import type { ApiResult, CallOptions, OperationId } from "./types.js";
+import { paginate } from "./helpers.js";
+import type {
+  TrackingAnalyticsGeoResponse,
+  TrackingAnalyticsLinkListResponse,
+  TrackingAnalyticsLinkRow,
+  TrackingAnalyticsPostListResponse,
+  TrackingAnalyticsPostRow,
+  TrackingAnalyticsSourceListResponse,
+  TrackingAnalyticsSourceRow,
+  TrackingAnalyticsSummaryResponse,
+  TrackingAnalyticsTimeseriesResponse,
+  TrackingLink,
+  TrackingLinkCreateRequest,
+  TrackingLinkListResponse,
+  TrackingLinkResponse,
+} from "./models.js";
+import type {
+  ApiResult,
+  CallOptions,
+  OperationId,
+  ServiceCallOptions,
+  TrackingAnalyticsFilterInput,
+  TrackingAnalyticsPageQuery,
+  TrackingLinkCreateOptions,
+  TrackingLinkListQuery,
+  TrackingLinkMutationOptions,
+} from "./types.js";
 
 export const SERVICE_OPERATION_IDS = Object.freeze({
   system: Object.freeze(["getOpenApi", "ping"] as const),
@@ -83,6 +109,21 @@ export const SERVICE_OPERATION_IDS = Object.freeze({
     "getAnalyticsTimeseries",
     "listAnalyticsPosts",
   ] as const),
+  trackingLinks: Object.freeze([
+    "archiveTrackingLink",
+    "createTrackingLink",
+    "disableTrackingLink",
+    "getTrackingLink",
+    "listTrackingLinks",
+  ] as const),
+  trackingAnalytics: Object.freeze([
+    "getTrackingAnalyticsGeo",
+    "getTrackingAnalyticsSummary",
+    "getTrackingAnalyticsTimeseries",
+    "listTrackingAnalyticsLinks",
+    "listTrackingAnalyticsPosts",
+    "listTrackingAnalyticsSources",
+  ] as const),
   webhooks: Object.freeze([
     "createWebhook",
     "deleteWebhook",
@@ -125,6 +166,145 @@ const bindService = <Ids extends readonly OperationId[]>(
   return Object.freeze(service) as BoundService<Ids>;
 };
 
+export class TrackingLinksService {
+  public readonly operationIds = SERVICE_OPERATION_IDS.trackingLinks;
+  readonly #client: VediSMMClient;
+
+  public constructor(client: VediSMMClient) {
+    this.#client = client;
+  }
+
+  public create(
+    request: TrackingLinkCreateRequest,
+    options: TrackingLinkCreateOptions,
+  ): Promise<ApiResult<TrackingLinkResponse>> {
+    return this.#client.call("createTrackingLink", {
+      ...options,
+      body: { destination_url: request.destination_url },
+      idempotencyKey: options.idempotencyKey,
+    });
+  }
+
+  public list(
+    query: TrackingLinkListQuery = {},
+    options: ServiceCallOptions = {},
+  ): Promise<ApiResult<TrackingLinkListResponse>> {
+    return this.#client.call("listTrackingLinks", { ...options, query: { ...query } });
+  }
+
+  public iterate(
+    query: TrackingLinkListQuery = {},
+    options: ServiceCallOptions = {},
+  ): AsyncGenerator<TrackingLink, void, void> {
+    return paginate<TrackingLink>(this.#client, "listTrackingLinks", {
+      ...options,
+      query: { ...query },
+    });
+  }
+
+  public get(id: number, options: ServiceCallOptions = {}): Promise<ApiResult<TrackingLinkResponse>> {
+    return this.#client.call("getTrackingLink", { ...options, path: { id } });
+  }
+
+  public disable(id: number, options: TrackingLinkMutationOptions): Promise<ApiResult<TrackingLinkResponse>> {
+    return this.#client.call("disableTrackingLink", {
+      ...options,
+      path: { id },
+      ifMatch: options.ifMatch,
+    });
+  }
+
+  public archive(id: number, options: TrackingLinkMutationOptions): Promise<ApiResult<TrackingLinkResponse>> {
+    return this.#client.call("archiveTrackingLink", {
+      ...options,
+      path: { id },
+      ifMatch: options.ifMatch,
+    });
+  }
+
+}
+
+export class TrackingAnalyticsService {
+  public readonly operationIds = SERVICE_OPERATION_IDS.trackingAnalytics;
+  readonly #client: VediSMMClient;
+
+  public constructor(client: VediSMMClient) {
+    this.#client = client;
+  }
+
+  public summary(
+    filter: TrackingAnalyticsFilterInput,
+    options: ServiceCallOptions = {},
+  ): Promise<ApiResult<TrackingAnalyticsSummaryResponse>> {
+    return this.#client.call("getTrackingAnalyticsSummary", { ...options, query: { ...filter } });
+  }
+
+  public timeseries(
+    filter: TrackingAnalyticsFilterInput,
+    options: ServiceCallOptions = {},
+  ): Promise<ApiResult<TrackingAnalyticsTimeseriesResponse>> {
+    return this.#client.call("getTrackingAnalyticsTimeseries", { ...options, query: { ...filter } });
+  }
+
+  public links(
+    query: TrackingAnalyticsPageQuery,
+    options: ServiceCallOptions = {},
+  ): Promise<ApiResult<TrackingAnalyticsLinkListResponse>> {
+    return this.#client.call("listTrackingAnalyticsLinks", { ...options, query: { ...query } });
+  }
+
+  public iterateLinks(
+    query: TrackingAnalyticsPageQuery,
+    options: ServiceCallOptions = {},
+  ): AsyncGenerator<TrackingAnalyticsLinkRow, void, void> {
+    return paginate<TrackingAnalyticsLinkRow>(this.#client, "listTrackingAnalyticsLinks", {
+      ...options,
+      query: { ...query },
+    });
+  }
+
+  public posts(
+    query: TrackingAnalyticsPageQuery,
+    options: ServiceCallOptions = {},
+  ): Promise<ApiResult<TrackingAnalyticsPostListResponse>> {
+    return this.#client.call("listTrackingAnalyticsPosts", { ...options, query: { ...query } });
+  }
+
+  public iteratePosts(
+    query: TrackingAnalyticsPageQuery,
+    options: ServiceCallOptions = {},
+  ): AsyncGenerator<TrackingAnalyticsPostRow, void, void> {
+    return paginate<TrackingAnalyticsPostRow>(this.#client, "listTrackingAnalyticsPosts", {
+      ...options,
+      query: { ...query },
+    });
+  }
+
+  public sources(
+    query: TrackingAnalyticsPageQuery,
+    options: ServiceCallOptions = {},
+  ): Promise<ApiResult<TrackingAnalyticsSourceListResponse>> {
+    return this.#client.call("listTrackingAnalyticsSources", { ...options, query: { ...query } });
+  }
+
+  public iterateSources(
+    query: TrackingAnalyticsPageQuery,
+    options: ServiceCallOptions = {},
+  ): AsyncGenerator<TrackingAnalyticsSourceRow, void, void> {
+    return paginate<TrackingAnalyticsSourceRow>(this.#client, "listTrackingAnalyticsSources", {
+      ...options,
+      query: { ...query },
+    });
+  }
+
+  public geo(
+    filter: TrackingAnalyticsFilterInput,
+    options: ServiceCallOptions = {},
+  ): Promise<ApiResult<TrackingAnalyticsGeoResponse>> {
+    return this.#client.call("getTrackingAnalyticsGeo", { ...options, query: { ...filter } });
+  }
+}
+
 export class VediSMM extends VediSMMClient {
   public readonly system: BoundService<typeof SERVICE_OPERATION_IDS.system>;
   public readonly auth: BoundService<typeof SERVICE_OPERATION_IDS.auth>;
@@ -142,6 +322,8 @@ export class VediSMM extends VediSMMClient {
   public readonly jobs: BoundService<typeof SERVICE_OPERATION_IDS.jobs>;
   public readonly calendar: BoundService<typeof SERVICE_OPERATION_IDS.calendar>;
   public readonly analytics: BoundService<typeof SERVICE_OPERATION_IDS.analytics>;
+  public readonly trackingLinks: TrackingLinksService;
+  public readonly trackingAnalytics: TrackingAnalyticsService;
   public readonly webhooks: BoundService<typeof SERVICE_OPERATION_IDS.webhooks>;
 
   public constructor(options: VediSMMClientOptions = {}) {
@@ -162,6 +344,10 @@ export class VediSMM extends VediSMMClient {
     this.jobs = bindService(this, SERVICE_OPERATION_IDS.jobs);
     this.calendar = bindService(this, SERVICE_OPERATION_IDS.calendar);
     this.analytics = bindService(this, SERVICE_OPERATION_IDS.analytics);
+    this.trackingLinks = new TrackingLinksService(this);
+    this.trackingAnalytics = new TrackingAnalyticsService(this);
+    Object.freeze(this.trackingLinks);
+    Object.freeze(this.trackingAnalytics);
     this.webhooks = bindService(this, SERVICE_OPERATION_IDS.webhooks);
   }
 }

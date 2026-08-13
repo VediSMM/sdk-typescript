@@ -26,7 +26,7 @@ Bearer credential не уйдёт на другой origin.
 
 ## Вызов операций
 
-Каждый из 83 OpenAPI `operationId` находится в своём предметном сервисе:
+Каждая из 94 OpenAPI-операций находится в своём предметном сервисе:
 
 ```ts
 await sdk.posts.createPostDraft({
@@ -65,6 +65,71 @@ SDK сохраняет этот ключ между ограниченными �
 Сохраните `result.etag` и передайте как `ifMatch`. Ответ `412` становится
 `PreconditionFailedError`: перечитайте ресурс и только затем принимайте решение
 о новом изменении.
+
+## Трекинговые ссылки и аналитика кликов
+
+`trackingLinks` покрывает полный immutable lifecycle. Для создания обязателен
+стабильный idempotency key. `disable` и `archive` требуют последний сильный
+ETag, возвращённый create/get. Отключение прекращает redirect, а архив скрывает
+ссылку из списка, не меняя redirect. Метода обновления destination намеренно
+нет: для другого адреса создайте новую ссылку.
+
+```ts
+const created = await sdk.trackingLinks.create(
+  { destination_url: "https://example.com/article?campaign=launch#details" },
+  { idempotencyKey: createIdempotencyKey() },
+);
+
+const link = created.data.data;
+await sdk.trackingLinks.archive(link.id, { ifMatch: created.etag! });
+
+for await (const active of sdk.trackingLinks.iterate({ limit: 50 })) {
+  console.log(active.short_url);
+}
+```
+
+В `trackingAnalytics` есть шесть typed endpoint-ов: `summary`, `timeseries`,
+`links`, `posts`, `sources` и `geo`. Каждый запрос требует включительный
+UTC-диапазон не более 366 дней; дополнительно доступны `link_id`, `post_id` и
+точный network filter. Три list endpoint-а имеют typed cursor-итераторы
+`iterateLinks`, `iteratePosts` и `iterateSources`: они сохраняют полный фильтр и
+следуют только opaque cursor, полученному от сервера.
+
+```ts
+const filter = {
+  from: "2026-08-01",
+  to: "2026-08-13",
+  network: "telegram",
+} as const;
+
+const summary = await sdk.trackingAnalytics.summary(filter);
+const geo = await sdk.trackingAnalytics.geo(filter);
+console.log(summary.data.data.unique_visitors, geo.data.data.countries);
+```
+
+Города представлены локальной GeoJSON `FeatureCollection` с coarse-точками
+`[longitude, latitude]`. API возвращает только privacy-safe агрегаты — без raw
+IP, User-Agent, fingerprint, ciphertext, полного referer path и внешних tile
+URL.
+
+Сокращение ссылок публикации и добавление источника включаются явно.
+`TrackingSettings` всегда содержит оба boolean; frozen-константа
+`DEFAULT_TRACKING_SETTINGS` равна
+`{ shorten_links: false, add_source: false }`.
+
+```ts
+await sdk.posts.createPostDraft({
+  idempotencyKey: createIdempotencyKey(),
+  body: {
+    title: "Запуск",
+    content: "Читайте https://example.com/article",
+    account_ids: [42],
+    options: {
+      tracking: { shorten_links: true, add_source: true },
+    },
+  },
+});
+```
 
 ## Pagination
 

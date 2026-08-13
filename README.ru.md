@@ -2,7 +2,7 @@
 
 Официальный TypeScript/JavaScript-клиент без runtime-зависимостей для
 [пользовательского API VediSMM v1](https://vedismm.ru/docs/api). Клиент покрывает
-все 83 публичные пользовательские операции. Административных методов намеренно
+все 94 публичные пользовательские операции. Административных методов намеренно
 нет.
 
 > Ветка `0.1.x` предназначена для проверки интерфейса до 1.0. Исходный код и
@@ -35,9 +35,28 @@ console.log(response.data.data.id, response.requestId);
 ```
 
 API разделён на предметные сервисы: `auth`, `profile`, `accounts`, `groups`,
-`media`, `posts`, `jobs`, `analytics`, `webhooks` и остальные области. Каждый
-OpenAPI `operationId` доступен как именованный camelCase-метод. Для нестандартных
-сценариев остаётся низкоуровневый `sdk.call(operationId, options)`.
+`media`, `posts`, `jobs`, `analytics`, `trackingLinks`, `trackingAnalytics`,
+`webhooks` и остальные области. Существующие OpenAPI-операции сохраняют
+именованные camelCase-методы, а tracking использует более строгий сценарный API.
+Низкоуровневый `sdk.call(operationId, options)` остаётся доступен и выводит типы
+tracking-ответов.
+
+```ts
+const created = await sdk.trackingLinks.create(
+  { destination_url: "https://example.com/article" },
+  { idempotencyKey: createIdempotencyKey() },
+);
+
+const summary = await sdk.trackingAnalytics.summary({
+  from: "2026-08-01",
+  to: "2026-08-13",
+});
+console.log(created.data.data.short_url, summary.data.data.human_clicks);
+```
+
+Destination неизменяем: существующую ссылку можно отключить или архивировать,
+а для другого адреса нужно создать новую. Tracking публикаций включается через
+`options.tracking`; `shorten_links` и `add_source` по умолчанию равны `false`.
 
 Безопасные настройки включены по умолчанию: запрет credential-redirect,
 ограниченные повторы только для идемпотентных запросов, отдельные типы ошибок,
@@ -51,7 +70,7 @@ npm ci
 npm run verify
 ```
 
-Контракт `1.0.0`, 83 операции, SHA-256
-`0318da9e05a622860cb2cf154c6bca50e931349b3e7a8df54d76173ad961c521`.
+Контракт `1.1.0`, 94 операции, SHA-256
+`08e7b140c93a1ef16aa54de509799388e8b01da36b93e47e9733a36e57e40f8a`.
 
 Лицензия MIT. Сообщение об уязвимости: [SECURITY.md](SECURITY.md).

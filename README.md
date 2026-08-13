@@ -1,7 +1,7 @@
 # VediSMM SDK for TypeScript and JavaScript
 
 Official, dependency-free TypeScript/JavaScript client for the user-facing
-[VediSMM API v1](https://vedismm.ru/docs/api). It covers all 83 public user
+[VediSMM API v1](https://vedismm.ru/docs/api). It covers all 94 public user
 operations. Administrative endpoints are intentionally absent.
 
 > `0.1.x` is the pre-1.0 compatibility line. The source and Git tag are public;
@@ -34,9 +34,28 @@ console.log(response.data.data.id, response.requestId);
 ```
 
 The client exposes domain services (`auth`, `profile`, `accounts`, `groups`,
-`media`, `posts`, `jobs`, `analytics`, `webhooks`, and the remaining API
-domains). Every OpenAPI `operationId` is a named camelCase method. The low-level
-`sdk.call(operationId, options)` boundary remains available for advanced use.
+`media`, `posts`, `jobs`, `analytics`, `trackingLinks`, `trackingAnalytics`,
+`webhooks`, and the remaining API domains). Existing OpenAPI operations remain
+available as named camelCase methods; tracking uses a stricter task-oriented
+surface. The low-level `sdk.call(operationId, options)` boundary remains
+available and infers tracking response types.
+
+```ts
+const created = await sdk.trackingLinks.create(
+  { destination_url: "https://example.com/article" },
+  { idempotencyKey: createIdempotencyKey() },
+);
+
+const summary = await sdk.trackingAnalytics.summary({
+  from: "2026-08-01",
+  to: "2026-08-13",
+});
+console.log(created.data.data.short_url, summary.data.data.human_clicks);
+```
+
+Tracking destinations are immutable: disable or archive an existing link, and
+create a new link for another destination. Post tracking is opt-in through
+`options.tracking`; both `shorten_links` and `add_source` default to `false`.
 
 ## Safety defaults
 
@@ -61,7 +80,7 @@ npm ci
 npm run verify
 ```
 
-Contract version: `1.0.0` · operation count: `83` · contract SHA-256:
-`0318da9e05a622860cb2cf154c6bca50e931349b3e7a8df54d76173ad961c521`.
+Contract version: `1.1.0` · operation count: `94` · contract SHA-256:
+`08e7b140c93a1ef16aa54de509799388e8b01da36b93e47e9733a36e57e40f8a`.
 
 MIT licensed. Security reports: [SECURITY.md](SECURITY.md).

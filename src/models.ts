@@ -1,4 +1,4 @@
-import type { JsonObject, JsonValue } from "./types.js";
+import type { CalendarDate, JsonObject, JsonValue } from "./types.js";
 
 export interface ApiEnvelope<T> {
   readonly data: T;
@@ -29,3 +29,143 @@ export interface ProblemDocument {
 export interface ResourceIdentity {
   readonly id: string | number;
 }
+
+export interface TrackingSettings {
+  readonly shorten_links: boolean;
+  readonly add_source: boolean;
+}
+
+export const DEFAULT_TRACKING_SETTINGS: Readonly<TrackingSettings> = Object.freeze({
+  shorten_links: false,
+  add_source: false,
+});
+
+export interface PostTrackingRequestOptions {
+  readonly tracking: TrackingSettings;
+}
+
+export interface TrackingLinkCreateRequest {
+  readonly destination_url: string;
+}
+
+export interface TrackingLink {
+  readonly id: number;
+  readonly code: string;
+  readonly short_url: string;
+  readonly destination_url: string;
+  readonly version: number;
+  readonly disabled_at: string | null;
+  readonly archived_at: string | null;
+  readonly created_at: string | null;
+  readonly updated_at: string | null;
+}
+
+export type TrackingLinkResponse = ApiEnvelope<TrackingLink>;
+export type TrackingLinkListResponse = CursorEnvelope<TrackingLink>;
+
+export interface TrackingAnalyticsFilter {
+  readonly from: CalendarDate;
+  readonly to: CalendarDate;
+  readonly link_id: number | null;
+  readonly post_id: number | null;
+  readonly network: string | null;
+}
+
+export interface TrackingAnalyticsResourceMeta {
+  readonly filter: TrackingAnalyticsFilter;
+}
+
+export interface TrackingAnalyticsPageMeta extends TrackingAnalyticsResourceMeta, CursorMeta {}
+
+export interface TrackingAnalyticsMetrics {
+  readonly human_clicks: number;
+  readonly unique_visitors: number;
+  readonly unknown_bot_clicks: number;
+  readonly known_bot_clicks: number;
+}
+
+export interface TrackingAnalyticsSummary extends TrackingAnalyticsMetrics {}
+
+export interface TrackingAnalyticsTimeseriesRow extends TrackingAnalyticsMetrics {
+  readonly date: CalendarDate;
+}
+
+export interface TrackingAnalyticsLinkRow extends TrackingAnalyticsMetrics {
+  readonly link_id: number;
+  readonly code: string;
+  readonly post_id: number | null;
+  readonly post_target_id: number | null;
+  readonly network: string;
+}
+
+export interface TrackingAnalyticsPostRow extends TrackingAnalyticsMetrics {
+  readonly post_id: number;
+  readonly post_target_id: number | null;
+  readonly title: string | null;
+  readonly network: string;
+}
+
+export type TrackingSourceType =
+  | "referer"
+  | "utm_source"
+  | "utm_medium"
+  | "utm_campaign"
+  | "utm_term"
+  | "utm_content";
+
+export interface TrackingAnalyticsSourceRow extends TrackingAnalyticsMetrics {
+  readonly source_type: TrackingSourceType;
+  readonly value: string;
+}
+
+export interface TrackingGeoCountry {
+  readonly country_code: string;
+  readonly human_clicks: number;
+}
+
+export interface TrackingGeoFeatureProperties {
+  readonly country_code: string;
+  readonly region_name: string;
+  readonly city_name: string;
+  readonly human_clicks: number;
+}
+
+export interface TrackingGeoPoint {
+  readonly type: "Point";
+  readonly coordinates: readonly [longitude: number, latitude: number];
+}
+
+export interface TrackingGeoFeature {
+  readonly type: "Feature";
+  readonly geometry: TrackingGeoPoint;
+  readonly properties: TrackingGeoFeatureProperties;
+}
+
+export interface TrackingGeoFeatureCollection {
+  readonly type: "FeatureCollection";
+  readonly features: readonly TrackingGeoFeature[];
+}
+
+export interface TrackingAnalyticsGeo {
+  readonly countries: readonly TrackingGeoCountry[];
+  readonly cities: TrackingGeoFeatureCollection;
+}
+
+export interface TrackingAnalyticsResponse<T> {
+  readonly data: T;
+  readonly meta: TrackingAnalyticsResourceMeta;
+}
+
+export interface TrackingAnalyticsPage<T> {
+  readonly data: readonly T[];
+  readonly meta: TrackingAnalyticsPageMeta;
+}
+
+export type TrackingAnalyticsSummaryResponse = TrackingAnalyticsResponse<TrackingAnalyticsSummary>;
+export type TrackingAnalyticsTimeseriesResponse = TrackingAnalyticsResponse<
+  readonly TrackingAnalyticsTimeseriesRow[]
+>;
+export type TrackingAnalyticsLinkListResponse = TrackingAnalyticsPage<TrackingAnalyticsLinkRow>;
+export type TrackingAnalyticsPostListResponse = TrackingAnalyticsPage<TrackingAnalyticsPostRow>;
+export type TrackingAnalyticsSourceListResponse = TrackingAnalyticsPage<TrackingAnalyticsSourceRow>;
+export type TrackingAnalyticsGeoResponse = TrackingAnalyticsResponse<TrackingAnalyticsGeo>;

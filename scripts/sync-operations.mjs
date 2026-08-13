@@ -8,7 +8,13 @@ const outputPath = resolve(root, "src/operations.ts");
 const check = process.argv.includes("--check");
 
 const manifest = JSON.parse(await readFile(sourcePath, "utf8"));
-if (manifest.schema_version !== "1.0.0" || manifest.operation_count !== 83) {
+if (
+  manifest.schema_version !== "1.0.0" ||
+  !Number.isSafeInteger(manifest.operation_count) ||
+  manifest.operation_count <= 0 ||
+  !Array.isArray(manifest.operations) ||
+  manifest.operation_count !== manifest.operations.length
+) {
   throw new Error("unsupported SDK operation manifest");
 }
 

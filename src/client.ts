@@ -13,6 +13,16 @@ import {
   type ProblemDetails,
 } from "./errors.js";
 import { OPERATIONS } from "./operations.js";
+import type {
+  TrackingAnalyticsGeoResponse,
+  TrackingAnalyticsLinkListResponse,
+  TrackingAnalyticsPostListResponse,
+  TrackingAnalyticsSourceListResponse,
+  TrackingAnalyticsSummaryResponse,
+  TrackingAnalyticsTimeseriesResponse,
+  TrackingLinkListResponse,
+  TrackingLinkResponse,
+} from "./models.js";
 import type { ApiResult, CallOptions, JsonValue, OperationId, QueryParameters } from "./types.js";
 
 export const DEFAULT_BASE_URL = "https://vedismm.ru/api/v1";
@@ -32,6 +42,20 @@ export interface VediSMMClientOptions {
   readonly maxErrorBytes?: number;
   readonly random?: () => number;
   readonly sleep?: Sleep;
+}
+
+export interface TrackingOperationResponseMap {
+  readonly archiveTrackingLink: TrackingLinkResponse;
+  readonly createTrackingLink: TrackingLinkResponse;
+  readonly disableTrackingLink: TrackingLinkResponse;
+  readonly getTrackingAnalyticsGeo: TrackingAnalyticsGeoResponse;
+  readonly getTrackingAnalyticsSummary: TrackingAnalyticsSummaryResponse;
+  readonly getTrackingAnalyticsTimeseries: TrackingAnalyticsTimeseriesResponse;
+  readonly getTrackingLink: TrackingLinkResponse;
+  readonly listTrackingAnalyticsLinks: TrackingAnalyticsLinkListResponse;
+  readonly listTrackingAnalyticsPosts: TrackingAnalyticsPostListResponse;
+  readonly listTrackingAnalyticsSources: TrackingAnalyticsSourceListResponse;
+  readonly listTrackingLinks: TrackingLinkListResponse;
 }
 
 interface PreparedBody {
@@ -255,6 +279,11 @@ export class VediSMMClient {
     return `VediSMMClient(${this.#baseUrl})`;
   }
 
+  public call<Id extends keyof TrackingOperationResponseMap>(
+    operationId: Id,
+    options?: CallOptions,
+  ): Promise<ApiResult<TrackingOperationResponseMap[Id]>>;
+  public call<T = unknown>(operationId: OperationId, options?: CallOptions): Promise<ApiResult<T>>;
   public async call<T = unknown>(operationId: OperationId, options: CallOptions = {}): Promise<ApiResult<T>> {
     if (options.signal?.aborted) throw new CancelledError("VediSMM API request was cancelled");
     const operation = OPERATIONS[operationId];
