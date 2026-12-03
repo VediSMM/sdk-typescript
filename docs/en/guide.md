@@ -28,7 +28,7 @@ Bearer token to another origin.
 
 ## Calling operations
 
-All 94 canonical operations are exposed under domain services using stable
+All 108 canonical operations are exposed under domain services using stable
 OpenAPI `operationId` values:
 
 ```ts
@@ -184,3 +184,19 @@ cache; it must return `true` only for a newly claimed ID.
 Provide a `fetch` implementation for proxies, tracing, or deterministic tests.
 It receives a fully encoded URL and safe request options. Never log the raw
 `Authorization` or webhook-secret values in the custom transport.
+
+
+## Calendar readiness, CSV import, and publishing recovery
+
+| Operation | SDK |
+| --- | --- |
+| Readiness | `sdk.calendar.getCalendarReadiness` |
+| Preview import | `sdk.calendar.previewCalendarImport` |
+| Commit import | `sdk.calendar.commitCalendarImport` |
+| Recover copy | `sdk.jobs.recoverPostTarget` |
+
+Fetch calendar readiness for the next seven days to see affected posts and the recommended reconnect action for each account. Look at the per-target status and recovery information when a post has multiple destinations. Successful and uncertain targets are excluded from the recovery workflow.
+
+For CSV import, upload image files to private media first and supply a filename-to-media-ID map together with the CSV text. Inspect the preview rows and resolve blocking errors. To schedule the reviewed batch, submit the same input plus `preview_hash` and a fresh `Idempotency-Key`. A changed preview must be reviewed again. Save the key to replay the same submission after a network interruption.
+
+Use the account connection workflow for authorized reconnection. Once repaired, submit the exact skipped `target_id` to the recovery operation. Include the optional post `version` to detect a stale selection. To recover at a later time, provide a future RFC 3339 `scheduled_at`. Check the returned publication job before treating delivery as complete. See the [REST documentation](https://vedismm.ru/docs/api).

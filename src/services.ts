@@ -99,9 +99,12 @@ export const SERVICE_OPERATION_IDS = Object.freeze({
     "getPublicationJob",
     "listPublicationJobs",
     "publishPost",
+    "recoverPostTarget",
     "retryPostTargets",
   ] as const),
-  calendar: Object.freeze(["listCalendarEvents"] as const),
+  calendar: Object.freeze(["listCalendarEvents", "commitCalendarImport", "getCalendarReadiness", "previewCalendarImport"] as const),
+  projects: Object.freeze(["archiveProject", "attachProjectAsset", "createProject", "getProject", "listProjects", "updateProject"] as const),
+  pluginPublications: Object.freeze(["createPluginPublicationDraft", "preflightPluginPublication", "publishPluginPublication", "schedulePluginPublication"] as const),
   analytics: Object.freeze([
     "getAnalyticsAudience",
     "getAnalyticsNetworks",
@@ -321,6 +324,8 @@ export class VediSMM extends VediSMMClient {
   public readonly posts: BoundService<typeof SERVICE_OPERATION_IDS.posts>;
   public readonly jobs: BoundService<typeof SERVICE_OPERATION_IDS.jobs>;
   public readonly calendar: BoundService<typeof SERVICE_OPERATION_IDS.calendar>;
+  public readonly projects: BoundService<typeof SERVICE_OPERATION_IDS.projects>;
+  public readonly pluginPublications: BoundService<typeof SERVICE_OPERATION_IDS.pluginPublications>;
   public readonly analytics: BoundService<typeof SERVICE_OPERATION_IDS.analytics>;
   public readonly trackingLinks: TrackingLinksService;
   public readonly trackingAnalytics: TrackingAnalyticsService;
@@ -343,6 +348,8 @@ export class VediSMM extends VediSMMClient {
     this.posts = bindService(this, SERVICE_OPERATION_IDS.posts);
     this.jobs = bindService(this, SERVICE_OPERATION_IDS.jobs);
     this.calendar = bindService(this, SERVICE_OPERATION_IDS.calendar);
+    this.projects = bindService(this, SERVICE_OPERATION_IDS.projects);
+    this.pluginPublications = bindService(this, SERVICE_OPERATION_IDS.pluginPublications);
     this.analytics = bindService(this, SERVICE_OPERATION_IDS.analytics);
     this.trackingLinks = new TrackingLinksService(this);
     this.trackingAnalytics = new TrackingAnalyticsService(this);

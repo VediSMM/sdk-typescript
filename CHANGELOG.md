@@ -3,6 +3,11 @@
 All notable changes follow [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 and Semantic Versioning.
 
+## 0.3.0 — 2026-12-03
+
+- Synchronized the public API operation catalog, including projects and agent publication operations.
+- Added calendar readiness, CSV validation and commit, and recovery of individual skipped publication targets.
+
 ## [0.2.0] - 2026-08-15
 
 ### Added

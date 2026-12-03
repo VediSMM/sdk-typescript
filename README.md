@@ -1,7 +1,7 @@
 # VediSMM SDK for TypeScript and JavaScript
 
 Official, dependency-free TypeScript/JavaScript client for the user-facing
-[VediSMM API v1](https://vedismm.ru/docs/api). It covers all 94 public user
+[VediSMM API v1](https://vedismm.ru/docs/api). It covers all 108 public user
 operations. Administrative endpoints are intentionally absent.
 
 > `0.1.x` is the pre-1.0 compatibility line. The source and Git tag are public;
@@ -15,7 +15,7 @@ operations. Administrative endpoints are intentionally absent.
 Until the npm release is enabled, install the immutable Git tag directly:
 
 ```bash
-npm install github:VediSMM/sdk-typescript#v0.2.0
+npm install github:VediSMM/sdk-typescript#v0.3.0
 ```
 
 Node.js 20+ is supported. Modern browsers can use the ESM build and their
@@ -80,7 +80,7 @@ npm ci
 npm run verify
 ```
 
-Contract version: `1.1.0` · operation count: `94` · contract SHA-256:
-`08e7b140c93a1ef16aa54de509799388e8b01da36b93e47e9733a36e57e40f8a`.
+Contract version: `1.5.0` · operation count: `108` · contract SHA-256:
+`c058b133b3ce1176c383038729c818d482610b80ac715b209cd5571176b24b53`.
 
 MIT licensed. Security reports: [SECURITY.md](SECURITY.md).

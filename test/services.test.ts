@@ -15,8 +15,8 @@ import { SERVICE_OPERATION_IDS, VediSMM } from "../src/services.js";
 
 test("assigns every operation to exactly one public domain service", () => {
   const owned = Object.values(SERVICE_OPERATION_IDS).flat();
-  assert.equal(owned.length, 94);
-  assert.equal(new Set(owned).size, 94);
+  assert.equal(owned.length, 108);
+  assert.equal(new Set(owned).size, 108);
   assert.deepEqual([...owned].sort(), Object.keys(OPERATIONS).sort());
 });
 
@@ -275,3 +275,22 @@ const assertLowLevelTrackingInference = async (client: VediSMMClient): Promise<v
   void custom;
 };
 void assertLowLevelTrackingInference;
+
+test("sends calendar readiness, CSV preflight, CSV commit and per-target recovery", async () => {
+  const calls: Array<[string, string | null]> = [];
+  const sdk = new VediSMM({ accessToken: "token", fetch: async (input, init) => {
+    calls.push([new URL(String(input)).pathname + new URL(String(input)).search, new Headers(init?.headers).get("idempotency-key")]);
+    return new Response(JSON.stringify({ data: {} }), { headers: { "content-type": "application/json" } });
+  } });
+  const csv = "scheduled_at,content\n2030-12-04 09:00,Test";
+  await sdk.calendar.getCalendarReadiness({ query: { days: 7 } });
+  await sdk.calendar.previewCalendarImport({ body: { csv, account_ids: [11] } });
+  await sdk.calendar.commitCalendarImport({ body: { csv, account_ids: [11], preview_hash: "reviewed" }, idempotencyKey: "batch-1" });
+  await sdk.jobs.recoverPostTarget({ path: { id: 41 }, body: { target_id: 53, version: 2 }, idempotencyKey: "recovery-1" });
+  assert.deepEqual(calls, [
+    ["/api/v1/calendar/readiness?days=7", null],
+    ["/api/v1/calendar/import/preview", null],
+    ["/api/v1/calendar/import/commit", "batch-1"],
+    ["/api/v1/posts/41/recover", "recovery-1"],
+  ]);
+});
