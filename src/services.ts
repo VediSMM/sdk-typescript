@@ -42,6 +42,7 @@ export const SERVICE_OPERATION_IDS = Object.freeze({
   ] as const),
   profile: Object.freeze(["changePassword", "deleteMe", "getMe", "updateMe"] as const),
   sessions: Object.freeze(["getSession", "listSessions", "revokeSession"] as const),
+  agency: Object.freeze(["listAgencyClients", "inviteAgencyClient", "revokeAgencyClient"] as const),
   audit: Object.freeze(["listAuditEvents"] as const),
   personalTokens: Object.freeze([
     "createPersonalToken",
@@ -67,7 +68,7 @@ export const SERVICE_OPERATION_IDS = Object.freeze({
     "getAccountConnection",
     "startAccountConnection",
   ] as const),
-  accounts: Object.freeze(["disconnectAccount", "getAccount", "listAccounts", "verifyAccount"] as const),
+  accounts: Object.freeze(["checkCommentAttachmentCapabilities", "disconnectAccount", "getAccount", "listAccounts", "verifyAccount"] as const),
   groups: Object.freeze([
     "createGroup",
     "deleteGroup",
@@ -313,6 +314,7 @@ export class VediSMM extends VediSMMClient {
   public readonly auth: BoundService<typeof SERVICE_OPERATION_IDS.auth>;
   public readonly profile: BoundService<typeof SERVICE_OPERATION_IDS.profile>;
   public readonly sessions: BoundService<typeof SERVICE_OPERATION_IDS.sessions>;
+  public readonly agency: BoundService<typeof SERVICE_OPERATION_IDS.agency>;
   public readonly audit: BoundService<typeof SERVICE_OPERATION_IDS.audit>;
   public readonly personalTokens: BoundService<typeof SERVICE_OPERATION_IDS.personalTokens>;
   public readonly preferences: BoundService<typeof SERVICE_OPERATION_IDS.preferences>;
@@ -337,6 +339,7 @@ export class VediSMM extends VediSMMClient {
     this.auth = bindService(this, SERVICE_OPERATION_IDS.auth);
     this.profile = bindService(this, SERVICE_OPERATION_IDS.profile);
     this.sessions = bindService(this, SERVICE_OPERATION_IDS.sessions);
+    this.agency = bindService(this, SERVICE_OPERATION_IDS.agency);
     this.audit = bindService(this, SERVICE_OPERATION_IDS.audit);
     this.personalTokens = bindService(this, SERVICE_OPERATION_IDS.personalTokens);
     this.preferences = bindService(this, SERVICE_OPERATION_IDS.preferences);

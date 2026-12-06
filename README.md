@@ -1,7 +1,7 @@
 # VediSMM SDK for TypeScript and JavaScript
 
 Official, dependency-free TypeScript/JavaScript client for the user-facing
-[VediSMM API v1](https://vedismm.ru/docs/api). It covers all 108 public user
+[VediSMM API v1](https://vedismm.ru/docs/api). It covers all 112 public user
 operations. Administrative endpoints are intentionally absent.
 
 > `0.1.x` is the pre-1.0 compatibility line. The source and Git tag are public;
@@ -15,7 +15,7 @@ operations. Administrative endpoints are intentionally absent.
 Until the npm release is enabled, install the immutable Git tag directly:
 
 ```bash
-npm install github:VediSMM/sdk-typescript#v0.4.0
+npm install github:VediSMM/sdk-typescript#v0.5.0
 ```
 
 Node.js 20+ is supported. Modern browsers can use the ESM build and their
@@ -80,8 +80,8 @@ npm ci
 npm run verify
 ```
 
-Contract version: `1.6.0` · operation count: `108` · contract SHA-256:
-`d3e44415ce57e5ac2155410eacabb6e37f3bb5cfb629c693664814d357265fad`.
+Contract version: `1.8.0` · operation count: `112` · contract SHA-256:
+`1d2bde0a12794f32a25a91a5654cd2b872caaba7418c87ec0caa59d4a15ff5a3`.
 
 MIT licensed. Security reports: [SECURITY.md](SECURITY.md).
 
@@ -92,3 +92,7 @@ Upload JPEG or PNG images with the media upload operation. Pass up to ten media 
 To retain original bytes and metadata in VediSMM storage, set the text multipart field `preserve_original` to `true`.
 
 Append the field with `form.append("preserve_original", "true")` in the same `FormData` as the file.
+
+## Agency clients
+
+The agency service exposes `listAgencyClients`, `inviteAgencyClient` and `revokeAgencyClient` using `agency:read` / `agency:write`. Clients confirm invitations in the web dashboard.

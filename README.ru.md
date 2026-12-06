@@ -2,7 +2,7 @@
 
 Официальный TypeScript/JavaScript-клиент без runtime-зависимостей для
 [пользовательского API VediSMM v1](https://vedismm.ru/docs/api). Клиент покрывает
-все 108 публичные пользовательские операции. Административных методов намеренно
+все 112 публичные пользовательские операции. Административных методов намеренно
 нет.
 
 > Ветка `0.1.x` предназначена для проверки интерфейса до 1.0. Исходный код и
@@ -17,7 +17,7 @@
 До публикации в npm устанавливайте неизменяемый Git-тег:
 
 ```bash
-npm install github:VediSMM/sdk-typescript#v0.4.0
+npm install github:VediSMM/sdk-typescript#v0.5.0
 ```
 
 Поддерживается Node.js 20+ и современные браузеры со стандартным `fetch`.
@@ -70,8 +70,8 @@ npm ci
 npm run verify
 ```
 
-Контракт `1.6.0`, 108 операции, SHA-256
-`d3e44415ce57e5ac2155410eacabb6e37f3bb5cfb629c693664814d357265fad`.
+Контракт `1.8.0`, 112 операции, SHA-256
+`1d2bde0a12794f32a25a91a5654cd2b872caaba7418c87ec0caa59d4a15ff5a3`.
 
 Лицензия MIT. Сообщение об уязвимости: [SECURITY.md](SECURITY.md).
 
@@ -82,3 +82,7 @@ npm run verify
 Чтобы сохранить исходные байты и метаданные в медиатеке ВедиSMM, укажите текстовое поле `preserve_original=true` в multipart-запросе.
 
 Добавьте поле через `form.append("preserve_original", "true")` в тот же `FormData`, что и файл.
+
+## Агентские клиенты
+
+Операции `listAgencyClients`, `inviteAgencyClient` и `revokeAgencyClient` входят в сервис агентства и работают с `agency:read` / `agency:write`. Клиент подтверждает приглашение в веб-кабинете.

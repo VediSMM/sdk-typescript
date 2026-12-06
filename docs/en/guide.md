@@ -28,7 +28,7 @@ Bearer token to another origin.
 
 ## Calling operations
 
-All 108 canonical operations are exposed under domain services using stable
+All 112 canonical operations are exposed under domain services using stable
 OpenAPI `operationId` values:
 
 ```ts
