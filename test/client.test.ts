@@ -192,6 +192,7 @@ test("supports multipart upload and streaming binary download", async () => {
       call += 1;
       if (call === 1) {
         assert.ok(init?.body instanceof FormData);
+        assert.equal(init.body.get("preserve_original"), "true");
         assert.equal(new Headers(init?.headers).has("content-type"), false);
         return json({ data: { id: 9 } }, { status: 201 });
       }
@@ -200,6 +201,7 @@ test("supports multipart upload and streaming binary download", async () => {
   });
   const form = new FormData();
   form.append("file", new Blob([new Uint8Array([1])], { type: "image/png" }), "tiny.png");
+  form.append("preserve_original", "true");
   await client.call("uploadMedia", { body: form });
   const download = await client.call<ReadableStream<Uint8Array>>("getMediaContent", { path: { id: 9 } });
   const reader = download.data.getReader();
