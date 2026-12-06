@@ -81,12 +81,14 @@ npm run verify
 ```
 
 Contract version: `1.6.0` · operation count: `108` · contract SHA-256:
-`3417870e24504ebb954be9b4b79d60502cb06a23be85e564def468a4cb91601f`.
+`d3e44415ce57e5ac2155410eacabb6e37f3bb5cfb629c693664814d357265fad`.
 
 MIT licensed. Security reports: [SECURITY.md](SECURITY.md).
 
-## Original files in a VK first comment
+## Photos in a VK first comment
 
-Upload owned JPEG or PNG files with the media upload operation. Set the text multipart field `preserve_original` to `true` to retain the original bytes and metadata. Pass up to ten media IDs in `first_comment_media_ids` in the JSON body for creating or updating a draft. These files are separate from `media_ids` for the body of the post. Select a VK wall destination and optionally set `first_comment`. For an update, an empty list clears the files and omission preserves them.
+Upload JPEG or PNG images with the media upload operation. Pass up to ten media IDs in `first_comment_media_ids` in the JSON body for creating or updating a draft. Use `media_ids` for the post body. Select at least one VK wall destination with native photo upload available and optionally set `first_comment`. VK may process photos during upload. Other eligible destinations receive the text comment. For an update, an empty list clears the images and omission preserves them.
+
+To retain original bytes and metadata in VediSMM storage, set the text multipart field `preserve_original` to `true`.
 
 Append the field with `form.append("preserve_original", "true")` in the same `FormData` as the file.
