@@ -15,7 +15,7 @@ operations. Administrative endpoints are intentionally absent.
 Until the npm release is enabled, install the immutable Git tag directly:
 
 ```bash
-npm install github:VediSMM/sdk-typescript#v0.3.0
+npm install github:VediSMM/sdk-typescript#v0.4.0
 ```
 
 Node.js 20+ is supported. Modern browsers can use the ESM build and their
@@ -80,7 +80,15 @@ npm ci
 npm run verify
 ```
 
-Contract version: `1.5.0` · operation count: `108` · contract SHA-256:
-`c058b133b3ce1176c383038729c818d482610b80ac715b209cd5571176b24b53`.
+Contract version: `1.6.0` · operation count: `108` · contract SHA-256:
+`d3e44415ce57e5ac2155410eacabb6e37f3bb5cfb629c693664814d357265fad`.
 
 MIT licensed. Security reports: [SECURITY.md](SECURITY.md).
+
+## Photos in a VK first comment
+
+Upload JPEG or PNG images with the media upload operation. Pass up to ten media IDs in `first_comment_media_ids` in the JSON body for creating or updating a draft. Use `media_ids` for the post body. Select at least one VK wall destination with native photo upload available and optionally set `first_comment`. VK may process photos during upload. Other eligible destinations receive the text comment. For an update, an empty list clears the images and omission preserves them.
+
+To retain original bytes and metadata in VediSMM storage, set the text multipart field `preserve_original` to `true`.
+
+Append the field with `form.append("preserve_original", "true")` in the same `FormData` as the file.

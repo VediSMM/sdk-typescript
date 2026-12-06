@@ -3,6 +3,11 @@
 All notable changes follow [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 and Semantic Versioning.
 
+## [0.4.0] - 2026-12-06
+
+- Sync the SDK operation catalog with VediSMM API contract 1.6.0.
+- Document posting JPEG and PNG photo attachments to the first comment on a VK wall post.
+
 ## 0.3.0 — 2026-12-03
 
 - Synchronized the public API operation catalog, including projects and agent publication operations.
