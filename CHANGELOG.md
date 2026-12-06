@@ -1,5 +1,10 @@
 # Changelog
 
+## [0.5.0] - 2026-12-07
+
+- Added agency client listing, invitation delivery and revocation.
+- Adopted the canonical OpenAPI 1.8.0 contract with 112 operations.
+
 All notable changes follow [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 and Semantic Versioning.
 
