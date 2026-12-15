@@ -79,6 +79,25 @@ Save `result.etag` and pass it back as `ifMatch` for versioned updates. A `412`
 becomes `PreconditionFailedError`; re-read the resource before deciding whether
 to retry.
 
+## Photo layout for VK community posts
+
+For a regular VK community post with 2–10 photos and no other media, send `vk_photo_layout` alongside `media_ids`. Use `"grid"` for a grid or `"carousel"` for the default carousel. Omit the field on PATCH to keep the saved choice. This setting has no effect on stories, personal pages or other networks.
+
+Use a connected community account ID and the IDs of two uploaded photos. The example checks the constraints and saves a draft without publishing it.
+
+```ts
+import { createIdempotencyKey, type PostConstraintRequest } from "@vedismm/sdk";
+
+const body: PostConstraintRequest = {
+  account_ids: [42], media_ids: [31, 32], vk_photo_layout: "grid",
+};
+await sdk.posts.checkPostConstraints({ body });
+const saved = await sdk.posts.createPostDraft({ body, idempotencyKey: createIdempotencyKey() });
+console.log(saved.data.data.options.vk_photo_layout);
+```
+
+Use `updatePostDraft` with the current ETag and `{"vk_photo_layout": "carousel"}` to switch back. For `createPluginPublicationDraft`, add `project_id` to the request. The saved post returns `data.options.vk_photo_layout`. Review `data.vk_photo_layout` in the response from `preflightPluginPublication` before approving the publication.
+
 ## Tracking links and click analytics
 
 `trackingLinks` provides the complete immutable lifecycle. Creation requires a

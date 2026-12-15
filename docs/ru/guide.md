@@ -66,6 +66,25 @@ SDK сохраняет этот ключ между ограниченными �
 `PreconditionFailedError`: перечитайте ресурс и только затем принимайте решение
 о новом изменении.
 
+## Раскладка фотографий в сообществе ВКонтакте
+
+Для обычной записи с 2–10 фотографиями без других медиа передайте `vk_photo_layout` на одном уровне с `media_ids`. Значение `"grid"` включает сетку, `"carousel"` — карусель по умолчанию. Если пропустить поле в PATCH, сохранится прежний выбор. Настройка не влияет на истории, личные страницы и другие соцсети.
+
+Подставьте ID подключённого сообщества и двух загруженных фотографий. Пример проверяет ограничения и сохраняет черновик без публикации.
+
+```ts
+import { createIdempotencyKey, type PostConstraintRequest } from "@vedismm/sdk";
+
+const body: PostConstraintRequest = {
+  account_ids: [42], media_ids: [31, 32], vk_photo_layout: "grid",
+};
+await sdk.posts.checkPostConstraints({ body });
+const saved = await sdk.posts.createPostDraft({ body, idempotencyKey: createIdempotencyKey() });
+console.log(saved.data.data.options.vk_photo_layout);
+```
+
+Чтобы вернуть карусель, вызовите `updatePostDraft` с актуальным ETag и телом `{"vk_photo_layout": "carousel"}`. Для `createPluginPublicationDraft` добавьте в запрос `project_id`. В сохранённой записи раскладка доступна в `data.options.vk_photo_layout`. Перед подтверждением публикации проверьте поле `data.vk_photo_layout` в ответе `preflightPluginPublication`.
+
 ## Трекинговые ссылки и аналитика кликов
 
 `trackingLinks` покрывает полный immutable lifecycle. Для создания обязателен
