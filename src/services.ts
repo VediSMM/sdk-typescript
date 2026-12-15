@@ -1,6 +1,9 @@
 import { VediSMMClient, type VediSMMClientOptions } from "./client.js";
 import { paginate } from "./helpers.js";
 import type {
+  PostCreateRequest,
+  PostResponse,
+  PublicationPreflightResponse,
   TrackingAnalyticsGeoResponse,
   TrackingAnalyticsLinkListResponse,
   TrackingAnalyticsLinkRow,
@@ -18,6 +21,7 @@ import type {
 import type {
   ApiResult,
   CallOptions,
+  JsonObject,
   OperationId,
   ServiceCallOptions,
   TrackingAnalyticsFilterInput,
@@ -142,10 +146,29 @@ export const SERVICE_OPERATION_IDS = Object.freeze({
   ] as const),
 });
 
-export type OperationMethod = <T = unknown>(options?: CallOptions) => Promise<ApiResult<T>>;
+export type OperationMethod<Result = unknown, Options = CallOptions> = <T = Result>(
+  options?: Options,
+) => Promise<ApiResult<T>>;
+
+// Preserve raw bodies and open JSON payloads while checking the new field on named operations.
+type PostCallOptions = Omit<CallOptions, "body"> & {
+  readonly body?: Exclude<CallOptions["body"], JsonObject | undefined>
+    | (JsonObject & Pick<PostCreateRequest, "vk_photo_layout">);
+};
+
+type OperationOptions<Id> =
+  Id extends "createPostDraft" | "updatePostDraft" | "checkPostConstraints" | "createPluginPublicationDraft"
+    ? PostCallOptions
+    : CallOptions;
+
+type OperationResponse<Id> =
+  Id extends "createPostDraft" | "updatePostDraft" | "getPost" | "createPluginPublicationDraft"
+    ? PostResponse
+    : Id extends "preflightPluginPublication" ? PublicationPreflightResponse : unknown;
 
 export type BoundService<Ids extends readonly OperationId[]> = Readonly<
-  { readonly [Id in Ids[number]]: OperationMethod } & { readonly operationIds: Ids }
+  { readonly [Id in Ids[number]]: OperationMethod<OperationResponse<Id>, OperationOptions<Id>> } &
+  { readonly operationIds: Ids }
 >;
 
 const bindService = <Ids extends readonly OperationId[]>(

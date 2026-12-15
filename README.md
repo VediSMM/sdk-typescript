@@ -4,7 +4,7 @@ Official, dependency-free TypeScript/JavaScript client for the user-facing
 [VediSMM API v1](https://vedismm.ru/docs/api). It covers all 112 public user
 operations. Administrative endpoints are intentionally absent.
 
-> `0.1.x` is the pre-1.0 compatibility line. The source and Git tag are public;
+> `0.6.x` is the pre-1.0 compatibility line. The source and Git tag are public;
 > npm registry publication will follow after the first external integration.
 
 [Русская версия](README.ru.md) · [Complete guide](docs/en/guide.md) ·
@@ -15,7 +15,7 @@ operations. Administrative endpoints are intentionally absent.
 Until the npm release is enabled, install the immutable Git tag directly:
 
 ```bash
-npm install github:VediSMM/sdk-typescript#v0.5.0
+npm install github:VediSMM/sdk-typescript#v0.6.0
 ```
 
 Node.js 20+ is supported. Modern browsers can use the ESM build and their
@@ -80,10 +80,14 @@ npm ci
 npm run verify
 ```
 
-Contract version: `1.8.0` · operation count: `112` · contract SHA-256:
-`1d2bde0a12794f32a25a91a5654cd2b872caaba7418c87ec0caa59d4a15ff5a3`.
+Contract version: `1.9.0` · operation count: `112` · contract SHA-256:
+`a55c63465d4fbaa18432c188ee9d64e99e82217df4e209b05216a00f736afb85`.
 
 MIT licensed. Security reports: [SECURITY.md](SECURITY.md).
+
+## Photo layout for VK community posts
+
+For a regular VK community post with 2–10 photos and no other media, send `vk_photo_layout` alongside `media_ids`. Use `"grid"` for a grid or `"carousel"` for the default carousel. Omit the field on PATCH to keep the saved choice. This setting has no effect on stories, personal pages or other networks.
 
 ## Photos in a VK first comment
 

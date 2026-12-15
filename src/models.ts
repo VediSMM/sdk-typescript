@@ -44,6 +44,46 @@ export interface PostTrackingRequestOptions {
   readonly tracking: TrackingSettings;
 }
 
+/** Only ordinary VK community posts with 2–10 photos use this layout. */
+export type VkPhotoLayout = "carousel" | "grid";
+
+export type PostConstraintRequest = {
+  readonly format?: "post" | "story";
+  readonly content?: string;
+  readonly link?: string | null;
+  readonly account_ids?: number[];
+  readonly group_ids?: number[];
+  readonly media_ids?: number[];
+  readonly vk_photo_layout?: VkPhotoLayout;
+  readonly content_overrides?: Record<string, string>;
+  readonly append_signature?: boolean;
+  readonly first_comment?: string;
+  readonly first_comment_attachment_mode?: "photo" | "document";
+  readonly first_comment_media_ids?: number[];
+};
+
+export type PostCreateRequest = PostConstraintRequest & {
+  readonly title?: string;
+  readonly options?: { readonly tracking: Readonly<TrackingSettings> };
+};
+
+/** Omit vk_photo_layout on PATCH to keep the current layout. */
+export type PostUpdateRequest = PostCreateRequest;
+
+export type PluginDraftRequest = Omit<PostCreateRequest, "format"> & {
+  readonly project_id: string;
+};
+
+export type PostResponse = ApiEnvelope<JsonObject & {
+  readonly id: number;
+  readonly options: JsonObject & { readonly vk_photo_layout: VkPhotoLayout };
+}>;
+
+export type PublicationPreflightResponse = ApiEnvelope<JsonObject & {
+  readonly post_id: number;
+  readonly vk_photo_layout: VkPhotoLayout;
+}>;
+
 export interface TrackingLinkCreateRequest {
   readonly destination_url: string;
 }
