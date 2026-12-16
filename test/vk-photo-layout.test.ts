@@ -18,15 +18,15 @@ test("posts and plugin drafts send layouts at the top level and preserve PATCH o
       const path = new URL(String(input)).pathname;
       requests.push([init?.method, path, JSON.parse(String(init?.body))]);
       const data = path.endsWith("/preflight")
-        ? { vk_photo_layout: "grid" }
-        : { id: 7, options: { vk_photo_layout: "grid" } };
+        ? { vk_photo_layout: "grid", vk_story: true }
+        : { id: 7, options: { vk_photo_layout: "grid", vk_story: true } };
       return Response.json({ data });
     },
   });
 
-  const photos: PostConstraintRequest = { account_ids: [2], media_ids: [31, 32], vk_photo_layout: "grid" };
+  const photos: PostConstraintRequest = { account_ids: [2], media_ids: [31, 32], vk_photo_layout: "grid", vk_story: true };
   const draft: PostCreateRequest = { ...photos, title: "Album" };
-  const patch: PostUpdateRequest = { vk_photo_layout: "carousel" };
+  const patch: PostUpdateRequest = { vk_photo_layout: "carousel", vk_story: false };
   const plugin: PluginDraftRequest = { ...draft, project_id: "00000000-0000-4000-8000-000000000001" };
   await sdk.posts.checkPostConstraints({ body: photos });
   const created = await sdk.posts.createPostDraft({ body: draft, idempotencyKey: "draft-1" });
@@ -39,12 +39,14 @@ test("posts and plugin drafts send layouts at the top level and preserve PATCH o
     path: { id: 8 }, body: { action: "publish" },
   });
   const reviewed: VkPhotoLayout = preview.data.data.vk_photo_layout;
+  assert.equal(created.data.data.options.vk_story, true);
+  assert.equal(preview.data.data.vk_story, true);
   assert.equal(reviewed, "grid");
   assert.deepEqual(requests, [
     ["POST", "/api/v1/posts/constraints", photos],
     ["POST", "/api/v1/posts", draft],
     ["PATCH", "/api/v1/posts/7", { title: "New" }],
-    ["PATCH", "/api/v1/posts/7", { vk_photo_layout: "carousel" }],
+    ["PATCH", "/api/v1/posts/7", { vk_photo_layout: "carousel", vk_story: false }],
     ["POST", "/api/v1/plugin-publications/drafts", plugin],
     ["POST", "/api/v1/plugin-publications/8/preflight", { action: "publish" }],
   ]);

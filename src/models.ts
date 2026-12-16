@@ -47,7 +47,18 @@ export interface PostTrackingRequestOptions {
 /** Only ordinary VK community posts with 2–10 photos use this layout. */
 export type VkPhotoLayout = "carousel" | "grid";
 
+export type VkPhotoCrop = {
+  readonly media_id: number;
+  readonly x: number;
+  readonly y: number;
+  readonly width: number;
+  readonly height: number;
+};
+
 export type PostConstraintRequest = {
+  readonly vk_story?: boolean;
+  readonly vk_photo_crops?: VkPhotoCrop[];
+  readonly comments_disabled_for?: ("vk" | "ok")[];
   readonly format?: "post" | "story";
   readonly content?: string;
   readonly link?: string | null;
@@ -76,12 +87,12 @@ export type PluginDraftRequest = Omit<PostCreateRequest, "format"> & {
 
 export type PostResponse = ApiEnvelope<JsonObject & {
   readonly id: number;
-  readonly options: JsonObject & { readonly vk_photo_layout: VkPhotoLayout };
+  readonly options: JsonObject & { readonly vk_story: boolean; readonly vk_photo_crops: VkPhotoCrop[]; readonly comments_disabled_for: ("vk" | "ok")[]; readonly vk_photo_layout: VkPhotoLayout };
 }>;
 
 export type PublicationPreflightResponse = ApiEnvelope<JsonObject & {
   readonly post_id: number;
-  readonly vk_photo_layout: VkPhotoLayout;
+  readonly vk_story: boolean; readonly vk_photo_crops: VkPhotoCrop[]; readonly comments_disabled_for: ("vk" | "ok")[]; readonly vk_photo_layout: VkPhotoLayout;
 }>;
 
 export interface TrackingLinkCreateRequest {
