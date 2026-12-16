@@ -34,6 +34,7 @@ export type {
   PostTrackingRequestOptions,
   PostUpdateRequest,
   PublicationPreflightResponse,
+  VkPhotoCrop,
   VkPhotoLayout,
   ProblemDocument,
   ResourceIdentity,

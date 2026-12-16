@@ -110,12 +110,19 @@ export const SERVICE_OPERATION_IDS = Object.freeze({
   calendar: Object.freeze(["listCalendarEvents", "commitCalendarImport", "getCalendarReadiness", "previewCalendarImport"] as const),
   projects: Object.freeze(["archiveProject", "attachProjectAsset", "createProject", "getProject", "listProjects", "updateProject"] as const),
   pluginPublications: Object.freeze(["createPluginPublicationDraft", "preflightPluginPublication", "publishPluginPublication", "schedulePluginPublication"] as const),
+  mobile: Object.freeze([
+    "getMobileActivity",
+    "getMobileThread",
+    "listMobileComments",
+    "respondMobileThread",
+  ] as const),
   analytics: Object.freeze([
     "getAnalyticsAudience",
     "getAnalyticsNetworks",
     "getAnalyticsSummary",
     "getAnalyticsTimeseries",
     "listAnalyticsPosts",
+    "listAnalyticsVkPosts",
   ] as const),
   trackingLinks: Object.freeze([
     "archiveTrackingLink",
@@ -153,7 +160,7 @@ export type OperationMethod<Result = unknown, Options = CallOptions> = <T = Resu
 // Preserve raw bodies and open JSON payloads while checking the new field on named operations.
 type PostCallOptions = Omit<CallOptions, "body"> & {
   readonly body?: Exclude<CallOptions["body"], JsonObject | undefined>
-    | (JsonObject & Pick<PostCreateRequest, "vk_photo_layout">);
+    | (JsonObject & Pick<PostCreateRequest, "vk_photo_layout" | "vk_story" | "comments_disabled_for" | "vk_photo_crops">);
 };
 
 type OperationOptions<Id> =
@@ -352,6 +359,7 @@ export class VediSMM extends VediSMMClient {
   public readonly projects: BoundService<typeof SERVICE_OPERATION_IDS.projects>;
   public readonly pluginPublications: BoundService<typeof SERVICE_OPERATION_IDS.pluginPublications>;
   public readonly analytics: BoundService<typeof SERVICE_OPERATION_IDS.analytics>;
+  public readonly mobile: BoundService<typeof SERVICE_OPERATION_IDS.mobile>;
   public readonly trackingLinks: TrackingLinksService;
   public readonly trackingAnalytics: TrackingAnalyticsService;
   public readonly webhooks: BoundService<typeof SERVICE_OPERATION_IDS.webhooks>;
@@ -377,6 +385,7 @@ export class VediSMM extends VediSMMClient {
     this.projects = bindService(this, SERVICE_OPERATION_IDS.projects);
     this.pluginPublications = bindService(this, SERVICE_OPERATION_IDS.pluginPublications);
     this.analytics = bindService(this, SERVICE_OPERATION_IDS.analytics);
+    this.mobile = bindService(this, SERVICE_OPERATION_IDS.mobile);
     this.trackingLinks = new TrackingLinksService(this);
     this.trackingAnalytics = new TrackingAnalyticsService(this);
     Object.freeze(this.trackingLinks);

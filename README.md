@@ -1,7 +1,7 @@
 # VediSMM SDK for TypeScript and JavaScript
 
 Official, dependency-free TypeScript/JavaScript client for the user-facing
-[VediSMM API v1](https://vedismm.ru/docs/api). It covers all 112 public user
+[VediSMM API v1](https://vedismm.ru/docs/api). It covers all 117 public user
 operations. Administrative endpoints are intentionally absent.
 
 > `0.6.x` is the pre-1.0 compatibility line. The source and Git tag are public;
@@ -15,7 +15,7 @@ operations. Administrative endpoints are intentionally absent.
 Until the npm release is enabled, install the immutable Git tag directly:
 
 ```bash
-npm install github:VediSMM/sdk-typescript#v0.6.0
+npm install github:VediSMM/sdk-typescript#v0.7.0
 ```
 
 Node.js 20+ is supported. Modern browsers can use the ESM build and their
@@ -80,8 +80,8 @@ npm ci
 npm run verify
 ```
 
-Contract version: `1.9.0` · operation count: `112` · contract SHA-256:
-`a55c63465d4fbaa18432c188ee9d64e99e82217df4e209b05216a00f736afb85`.
+Contract version: `1.12.0` · operation count: `117` · contract SHA-256:
+`e69c628b1ed234a197bb16e8bbb288f37734e7b692c4ddc8f86659e23f3db335`.
 
 MIT licensed. Security reports: [SECURITY.md](SECURITY.md).
 
@@ -100,3 +100,13 @@ Append the field with `form.append("preserve_original", "true")` in the same `Fo
 ## Agency clients
 
 The agency service exposes `listAgencyClients`, `inviteAgencyClient` and `revokeAgencyClient` using `agency:read` / `agency:write`. Clients confirm invitations in the web dashboard.
+
+## Share a VK community post to stories
+
+Send `{"account_ids":[42],"content":"News","vk_story":true}` to `POST /posts/constraints` before creating a draft. Replace 42 with a connected VK community account ID. The same optional top-level boolean works for creating or updating a post and for plugin drafts. It defaults to false. On PATCH, omit it to preserve the choice or send false to clear it. Review `options.vk_story` on a post and `vk_story` in preflight before confirming.
+
+After each successful community wall post, a separate story links to that post. It uses the first photo or MP4 attachment, or a text card if there is no media. This includes scheduled posts. Check the story separately if it fails. Do not republish the wall post. Personal pages and standalone stories are excluded.
+
+Use `comments_disabled_for` with `["vk","ok"]` to close comments on selected networks. Omit the first comment there. For a VK carousel, `vk_photo_crops` takes one rectangle per selected photo, for example `[{"media_id":31,"x":0,"y":0,"width":10000,"height":8000}]`. Coordinates start at the top left, in ten-thousandths of each original dimension. Send [] on PATCH to reset either list.
+
+[All 117 operations, parameters, permissions and responses](https://vedismm.ru/docs/api) include VK post analytics and mobile activity, comments, thread details and replies.
