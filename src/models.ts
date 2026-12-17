@@ -57,6 +57,7 @@ export type VkPhotoCrop = {
 
 export type PostConstraintRequest = {
   readonly vk_story?: boolean;
+  readonly vk_message_button?: boolean;
   readonly vk_photo_crops?: VkPhotoCrop[];
   readonly comments_disabled_for?: ("vk" | "ok")[];
   readonly format?: "post" | "story";
@@ -87,12 +88,12 @@ export type PluginDraftRequest = Omit<PostCreateRequest, "format"> & {
 
 export type PostResponse = ApiEnvelope<JsonObject & {
   readonly id: number;
-  readonly options: JsonObject & { readonly vk_story: boolean; readonly vk_photo_crops: VkPhotoCrop[]; readonly comments_disabled_for: ("vk" | "ok")[]; readonly vk_photo_layout: VkPhotoLayout };
+  readonly options: JsonObject & { readonly vk_story: boolean; readonly vk_message_button: boolean; readonly vk_photo_crops: VkPhotoCrop[]; readonly comments_disabled_for: ("vk" | "ok")[]; readonly vk_photo_layout: VkPhotoLayout };
 }>;
 
 export type PublicationPreflightResponse = ApiEnvelope<JsonObject & {
   readonly post_id: number;
-  readonly vk_story: boolean; readonly vk_photo_crops: VkPhotoCrop[]; readonly comments_disabled_for: ("vk" | "ok")[]; readonly vk_photo_layout: VkPhotoLayout;
+  readonly vk_story: boolean; readonly vk_message_button: boolean; readonly vk_photo_crops: VkPhotoCrop[]; readonly comments_disabled_for: ("vk" | "ok")[]; readonly vk_photo_layout: VkPhotoLayout;
 }>;
 
 export interface TrackingLinkCreateRequest {
