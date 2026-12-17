@@ -160,7 +160,7 @@ export type OperationMethod<Result = unknown, Options = CallOptions> = <T = Resu
 // Preserve raw bodies and open JSON payloads while checking the new field on named operations.
 type PostCallOptions = Omit<CallOptions, "body"> & {
   readonly body?: Exclude<CallOptions["body"], JsonObject | undefined>
-    | (JsonObject & Pick<PostCreateRequest, "vk_photo_layout" | "vk_story" | "comments_disabled_for" | "vk_photo_crops">);
+    | (JsonObject & Pick<PostCreateRequest, "vk_photo_layout" | "vk_story" | "vk_message_button" | "comments_disabled_for" | "vk_photo_crops">);
 };
 
 type OperationOptions<Id> =

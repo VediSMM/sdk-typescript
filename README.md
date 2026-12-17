@@ -15,7 +15,7 @@ operations. Administrative endpoints are intentionally absent.
 Until the npm release is enabled, install the immutable Git tag directly:
 
 ```bash
-npm install github:VediSMM/sdk-typescript#v0.7.0
+npm install github:VediSMM/sdk-typescript#v0.8.0
 ```
 
 Node.js 20+ is supported. Modern browsers can use the ESM build and their
@@ -80,8 +80,8 @@ npm ci
 npm run verify
 ```
 
-Contract version: `1.12.0` · operation count: `117` · contract SHA-256:
-`e69c628b1ed234a197bb16e8bbb288f37734e7b692c4ddc8f86659e23f3db335`.
+Contract version: `1.13.0` · operation count: `117` · contract SHA-256:
+`d9a35f79a469753c7a9f65a317bbde1b68a4254c642db2172e92f4827615d382`.
 
 MIT licensed. Security reports: [SECURITY.md](SECURITY.md).
 
@@ -110,3 +110,7 @@ After each successful community wall post, a separate story links to that post. 
 Use `comments_disabled_for` with `["vk","ok"]` to close comments on selected networks. Omit the first comment there. For a VK carousel, `vk_photo_crops` takes one rectangle per selected photo, for example `[{"media_id":31,"x":0,"y":0,"width":10000,"height":8000}]`. Coordinates start at the top left, in ten-thousandths of each original dimension. Send [] on PATCH to reset either list.
 
 [All 117 operations, parameters, permissions and responses](https://vedismm.ru/docs/api) include VK post analytics and mobile activity, comments, thread details and replies.
+
+## VK community message button
+
+Send `"vk_message_button": true` at the top level of a constraint check or draft request. Connect a community via VK ID, enable its messages and attach 1–10 photos without video. The button opens the chat of the publishing community. Check `options.vk_message_button` in the post response and `vk_message_button` at preflight. Omit the field on PATCH to keep the choice or send `false` to disable it. Obtain fresh approval after changes.
