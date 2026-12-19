@@ -15,7 +15,7 @@ operations. Administrative endpoints are intentionally absent.
 Until the npm release is enabled, install the immutable Git tag directly:
 
 ```bash
-npm install github:VediSMM/sdk-typescript#v0.8.0
+npm install github:VediSMM/sdk-typescript#v0.8.1
 ```
 
 Node.js 20+ is supported. Modern browsers can use the ESM build and their
@@ -80,8 +80,8 @@ npm ci
 npm run verify
 ```
 
-Contract version: `1.13.0` · operation count: `117` · contract SHA-256:
-`d9a35f79a469753c7a9f65a317bbde1b68a4254c642db2172e92f4827615d382`.
+Contract version: `1.15.0` · operation count: `117` · contract SHA-256:
+`996827ebe5931cfd03332679b1896c76708554be58fe6b158920c53ba9ee9963`.
 
 MIT licensed. Security reports: [SECURITY.md](SECURITY.md).
 
@@ -114,3 +114,7 @@ Use `comments_disabled_for` with `["vk","ok"]` to close comments on selected net
 ## VK community message button
 
 Send `"vk_message_button": true` at the top level of a constraint check or draft request. Connect a community via VK ID, enable its messages and attach 1–10 photos without video. The button opens the chat of the publishing community. Check `options.vk_message_button` in the post response and `vk_message_button` at preflight. Omit the field on PATCH to keep the choice or send `false` to disable it. Obtain fresh approval after changes.
+
+## Request limits
+
+Authenticated requests send `sdk-typescript` in `X-VediSMM-Client`. API, MCP, SDK and plugin requests share a per-user quota. On HTTP 429, wait for the number of seconds in `Retry-After`. Check usage in the [dashboard](https://vedismm.ru/app/api).
