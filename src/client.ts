@@ -359,6 +359,7 @@ export class VediSMMClient {
     if (token !== undefined) {
       headers.set("authorization", `Bearer ${token}`);
       headers.set("x-api-token", token);
+      if (!headers.has("x-vedismm-client")) headers.set("x-vedismm-client", "sdk-typescript");
     }
     if (options.idempotencyKey !== undefined) {
       if (options.idempotencyKey.length === 0 || /[\r\n]/.test(options.idempotencyKey)) {
