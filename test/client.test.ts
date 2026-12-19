@@ -44,6 +44,7 @@ test("builds encoded paths and query values and applies Bearer auth last", async
   const headers = new Headers(capturedInit?.headers);
   assert.equal(headers.get("authorization"), "Bearer secret-token");
   assert.equal(headers.get("x-api-token"), "secret-token");
+  assert.equal(headers.get("x-vedismm-client"), "sdk-typescript");
   assert.equal(headers.get("x-trace"), "trace");
   assert.equal(capturedInit?.redirect, "manual");
   assert.equal(result.requestId, "req_123");
