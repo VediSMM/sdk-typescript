@@ -118,6 +118,7 @@ export const SERVICE_OPERATION_IDS = Object.freeze({
   ] as const),
   analytics: Object.freeze([
     "getAnalyticsAudience",
+    "getAnalyticsAudienceReport",
     "getAnalyticsNetworks",
     "getAnalyticsSummary",
     "getAnalyticsTimeseries",
