@@ -15,8 +15,8 @@ import { SERVICE_OPERATION_IDS, VediSMM } from "../src/services.js";
 
 test("assigns every operation to exactly one public domain service", () => {
   const owned = Object.values(SERVICE_OPERATION_IDS).flat();
-  assert.equal(owned.length, 118);
-  assert.equal(new Set(owned).size, 118);
+  assert.equal(owned.length, 119);
+  assert.equal(new Set(owned).size, 119);
   assert.deepEqual([...owned].sort(), Object.keys(OPERATIONS).sort());
 });
 

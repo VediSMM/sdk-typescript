@@ -1,7 +1,7 @@
 # VediSMM SDK for TypeScript and JavaScript
 
 Official, dependency-free TypeScript/JavaScript client for the user-facing
-[VediSMM API v1](https://vedismm.ru/docs/api). It covers all 118 public user
+[VediSMM API v1](https://vedismm.ru/docs/api). It covers all 119 public user
 operations. Administrative endpoints are intentionally absent.
 
 > `0.6.x` is the pre-1.0 compatibility line. The source and Git tag are public;
@@ -80,8 +80,8 @@ npm ci
 npm run verify
 ```
 
-Contract version: `1.16.0` · operation count: `118` · contract SHA-256:
-`055b1d0b9f4b8614c582684f49efd04224c3d51b30857bd6077a79980d4724fc`.
+Contract version: `1.17.0` · operation count: `119` · contract SHA-256:
+`12bb6045add55a9cd3fc667c88ab9b6b35ed515f898fb8a56d218ee23ded9724`.
 
 MIT licensed. Security reports: [SECURITY.md](SECURITY.md).
 
@@ -109,7 +109,7 @@ After each successful community wall post, a separate story links to that post. 
 
 Use `comments_disabled_for` with `["vk","ok"]` to close comments on selected networks. Omit the first comment there. For a VK carousel, `vk_photo_crops` takes one rectangle per selected photo, for example `[{"media_id":31,"x":0,"y":0,"width":10000,"height":8000}]`. Coordinates start at the top left, in ten-thousandths of each original dimension. Send [] on PATCH to reset either list.
 
-[All 118 operations, parameters, permissions and responses](https://vedismm.ru/docs/api) include VK post analytics and mobile activity, comments, thread details and replies.
+[All 119 operations, parameters, permissions and responses](https://vedismm.ru/docs/api) include VK post analytics and mobile activity, comments, thread details and replies.
 
 ## VK community message button
 
@@ -122,3 +122,5 @@ Authenticated requests send `sdk-typescript` in `X-VediSMM-Client`. API, MCP, SD
 ## Audience report
 
 Use `getAnalyticsAudienceReport` under analytics with `analytics:read`. Example request `GET /api/v1/analytics/audience-report?days=30&limit=20&page=1`. Optionally filter by `network` and `account_id`. Read today's UTC totals from `data.overview` and `groups`, latest account readings from `rows` and 7, 30 or 90 days of history including both boundaries from `series`. While `has_more` is true, increment `page` for more accounts. Never sum page summaries. `null` means unavailable. Changes over 1, 7 and 30 days compare objects measured on both dates.
+
+Use `/analytics/audience-report` for integrations. The `/mobile/audience` endpoint requires a mobile app session.

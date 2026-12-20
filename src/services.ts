@@ -112,6 +112,7 @@ export const SERVICE_OPERATION_IDS = Object.freeze({
   pluginPublications: Object.freeze(["createPluginPublicationDraft", "preflightPluginPublication", "publishPluginPublication", "schedulePluginPublication"] as const),
   mobile: Object.freeze([
     "getMobileActivity",
+    "getMobileAudience",
     "getMobileThread",
     "listMobileComments",
     "respondMobileThread",

@@ -25,10 +25,10 @@ const manifest = JSON.parse(
 ) as Manifest;
 
 test("publishes every canonical operation and no admin operation", () => {
-  assert.equal(manifest.contract_version, "1.16.0");
-  assert.equal(manifest.contract_sha256, "055b1d0b9f4b8614c582684f49efd04224c3d51b30857bd6077a79980d4724fc");
-  assert.equal(manifest.operation_count, 118);
-  assert.equal(Object.keys(OPERATIONS).length, 118);
+  assert.equal(manifest.contract_version, "1.17.0");
+  assert.equal(manifest.contract_sha256, "12bb6045add55a9cd3fc667c88ab9b6b35ed515f898fb8a56d218ee23ded9724");
+  assert.equal(manifest.operation_count, 119);
+  assert.equal(Object.keys(OPERATIONS).length, 119);
   assert.deepEqual(
     Object.keys(OPERATIONS).sort(),
     manifest.operations.map((item) => item.operation_id).sort(),
