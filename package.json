@@ -1,6 +1,6 @@
 {
   "name": "@vedismm/sdk",
-  "version": "0.8.1",
+  "version": "0.9.0",
   "description": "Official TypeScript and JavaScript SDK for VediSMM API v1",
   "license": "MIT",
   "homepage": "https://vedismm.ru/docs/api",

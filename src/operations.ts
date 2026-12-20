@@ -313,6 +313,16 @@ export const OPERATIONS = {
     responseStatuses: ["200","401","403","422","429","500","503"],
     capabilities: ["authenticated","service_unavailable"],
   },
+  "getAnalyticsAudienceReport": {
+    method: "get",
+    path: "/analytics/audience-report",
+    tag: "Analytics",
+    authenticated: true,
+    scopes: ["analytics:read"],
+    requestContentTypes: [],
+    responseStatuses: ["200","401","403","422","429","500","503"],
+    capabilities: ["authenticated","service_unavailable"],
+  },
   "getAnalyticsNetworks": {
     method: "get",
     path: "/analytics/networks",
