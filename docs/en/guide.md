@@ -241,6 +241,10 @@ Use `getAnalyticsAudienceReport` under analytics with `analytics:read`. Example 
 Use `/analytics/audience-report` for integrations. The `/mobile/audience` endpoint requires a mobile app session.
 
 <!-- vedismm:begin -->
+## Agency client sites
+
+Ask the owner to enable ChatGPT and API under agency access. In the agency client list choose Site token. Use it as the server-side Bearer token for this site only. Isolate configuration per client. Check destinations and start with a draft. Reset stored destination, project and post IDs when switching clients. Stop queued retries after revocation and obtain a new token after renewed consent. Never send credentials to chat or browser code.
+
 ## Connecting VK and limiting access to one community
 
 For `startAccountConnection` use `accounts:write`, a new `Idempotency-Key` and `{"network":"vk","mode":"manual","credentials":{"access_token":"<community key>","community":"club123"}}`. VediSMM verifies ownership and wall permission. Omit `community` to infer the owner from the key. Use VK ID for video.

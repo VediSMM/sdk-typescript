@@ -17,7 +17,7 @@
 До публикации в npm устанавливайте неизменяемый Git-тег:
 
 ```bash
-npm install github:VediSMM/sdk-typescript#v0.9.1
+npm install github:VediSMM/sdk-typescript#v0.10.0
 ```
 
 Поддерживается Node.js 20+ и современные браузеры со стандартным `fetch`.
@@ -70,8 +70,8 @@ npm ci
 npm run verify
 ```
 
-Контракт `1.17.1`, 119 операций, SHA-256
-`563557bece567db0b9e0d254ea2d4670b7ac2d4efebf314d21d4dd4c3d048aac`.
+Контракт `1.18.0`, 119 операций, SHA-256
+`75931a4ec965531ce1c31e5870fa7258b7828af066a5f7b2dd5e847f95c453c0`.
 
 Лицензия MIT. Сообщение об уязвимости: [SECURITY.md](SECURITY.md).
 

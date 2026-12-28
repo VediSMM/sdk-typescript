@@ -15,7 +15,7 @@ operations. Administrative endpoints are intentionally absent.
 Until the npm release is enabled, install the immutable Git tag directly:
 
 ```bash
-npm install github:VediSMM/sdk-typescript#v0.9.1
+npm install github:VediSMM/sdk-typescript#v0.10.0
 ```
 
 Node.js 20+ is supported. Modern browsers can use the ESM build and their
@@ -80,8 +80,8 @@ npm ci
 npm run verify
 ```
 
-Contract version: `1.17.1` · operation count: `119` · contract SHA-256:
-`563557bece567db0b9e0d254ea2d4670b7ac2d4efebf314d21d4dd4c3d048aac`.
+Contract version: `1.18.0` · operation count: `119` · contract SHA-256:
+`75931a4ec965531ce1c31e5870fa7258b7828af066a5f7b2dd5e847f95c453c0`.
 
 MIT licensed. Security reports: [SECURITY.md](SECURITY.md).
 
