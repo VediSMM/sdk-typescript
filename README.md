@@ -80,8 +80,8 @@ npm ci
 npm run verify
 ```
 
-Contract version: `1.18.0` · operation count: `119` · contract SHA-256:
-`75931a4ec965531ce1c31e5870fa7258b7828af066a5f7b2dd5e847f95c453c0`.
+Contract version: `1.19.0` · operation count: `119` · contract SHA-256:
+`98c34d9eb8cb976622174f35b2f71ce43f891ccc4463d8a86d3676e234847db9`.
 
 MIT licensed. Security reports: [SECURITY.md](SECURITY.md).
 
