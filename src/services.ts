@@ -107,7 +107,7 @@ export const SERVICE_OPERATION_IDS = Object.freeze({
     "recoverPostTarget",
     "retryPostTargets",
   ] as const),
-  calendar: Object.freeze(["listCalendarEvents", "commitCalendarImport", "getCalendarReadiness", "previewCalendarImport"] as const),
+  calendar: Object.freeze(["listCalendarEvents", "commitCalendarImport", "updateRssSource", "previewRssSource", "pauseRssSource", "listRssSources", "getRssSource", "deleteRssSource", "createRssSource", "getCalendarReadiness", "previewCalendarImport"] as const),
   projects: Object.freeze(["archiveProject", "attachProjectAsset", "createProject", "getProject", "listProjects", "updateProject"] as const),
   pluginPublications: Object.freeze(["createPluginPublicationDraft", "preflightPluginPublication", "publishPluginPublication", "schedulePluginPublication"] as const),
   mobile: Object.freeze([

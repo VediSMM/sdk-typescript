@@ -1,7 +1,7 @@
 # VediSMM SDK for TypeScript and JavaScript
 
 Official, dependency-free TypeScript/JavaScript client for the user-facing
-[VediSMM API v1](https://vedismm.ru/docs/api). It covers all 119 public user
+[VediSMM API v1](https://vedismm.ru/docs/api). It covers all 126 public user
 operations. Administrative endpoints are intentionally absent.
 
 > `0.9.x` is the pre-1.0 compatibility line. The source and Git tag are public;
@@ -15,7 +15,7 @@ operations. Administrative endpoints are intentionally absent.
 Until the npm release is enabled, install the immutable Git tag directly:
 
 ```bash
-npm install github:VediSMM/sdk-typescript#v0.10.0
+npm install github:VediSMM/sdk-typescript#v0.11.0
 ```
 
 Node.js 20+ is supported. Modern browsers can use the ESM build and their
@@ -80,8 +80,8 @@ npm ci
 npm run verify
 ```
 
-Contract version: `1.18.0` · operation count: `119` · contract SHA-256:
-`75931a4ec965531ce1c31e5870fa7258b7828af066a5f7b2dd5e847f95c453c0`.
+Contract version: `1.20.0` · operation count: `126` · contract SHA-256:
+`1bc1a3bc9b419509a78feac30e177260600c4b70338ca84c14ffeccb5a47ed28`.
 
 MIT licensed. Security reports: [SECURITY.md](SECURITY.md).
 
@@ -109,7 +109,7 @@ After each successful community wall post, a separate story links to that post. 
 
 Use `comments_disabled_for` with `["vk","ok"]` to close comments on selected networks. Omit the first comment there. For a VK carousel, `vk_photo_crops` takes one rectangle per selected photo, for example `[{"media_id":31,"x":0,"y":0,"width":10000,"height":8000}]`. Coordinates start at the top left, in ten-thousandths of each original dimension. Send [] on PATCH to reset either list.
 
-[All 119 operations, parameters, permissions and responses](https://vedismm.ru/docs/api) include VK post analytics and mobile activity, comments, thread details and replies.
+[All 126 operations, parameters, permissions and responses](https://vedismm.ru/docs/api) include VK post analytics and mobile activity, comments, thread details and replies.
 
 ## VK community message button
 
